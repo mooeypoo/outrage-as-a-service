@@ -1,5 +1,5 @@
 <template>
-  <component :is="layoutComponent" :theme="currentTheme">
+  <component :is="layoutComponent" :theme="currentTheme" :is-home="route === 'home'">
     <template #default>
       <HomePage
         v-if="route === 'home'"
@@ -17,10 +17,11 @@ import HomePage from './pages/HomePage.vue';
 import AboutPage from './pages/AboutPage.vue';
 import { getThemes } from './themes/registry';
 import { initColorMode } from './lib/colorMode';
+import { edition, initEdition } from './lib/edition';
 
 const route = ref('home');
-const themes = ref([]);
-const currentThemeId = ref(null);
+// Plain array: theme objects hold components, which must not be made reactive.
+const themes = getThemes();
 const categories = ref([]);
 
 const setCategories = (val) => {
@@ -32,13 +33,11 @@ const updateRouteFromHash = () => {
   route.value = hash.startsWith('#/about') ? 'about' : 'home';
 };
 
-const loadThemes = () => {
-  themes.value = getThemes();
-  currentThemeId.value = themes.value[0]?.id || null;
-};
+// Read before first render so the layout doesn't flash the default edition.
+initEdition();
 
 const currentTheme = computed(() =>
-  themes.value.find((t) => t.id === currentThemeId.value) || themes.value[0] || null
+  themes.find((t) => t.id === edition.value) || themes[0] || null
 );
 
 const layoutComponent = computed(() => currentTheme.value?.layout || 'div');
@@ -50,7 +49,6 @@ const handleHashChange = () => {
 onMounted(() => {
   initColorMode();
   updateRouteFromHash();
-  loadThemes();
   window.addEventListener('hashchange', handleHashChange);
 });
 

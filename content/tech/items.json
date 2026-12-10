@@ -56,6 +56,16 @@
       "waterfall": "Waterfall",
       "cr": "Code Reviews"
     }
-  }
+  },
+  "feuds": [
+    { "pair": ["preference:tbs", "preference:sps"], "heat": 98 },
+    { "pair": ["tech:react", "tech:vue"], "heat": 90 },
+    { "pair": ["preference:agile", "preference:waterfall"], "heat": 85 },
+    { "pair": ["people:sec", "tech:ai"], "heat": 82 },
+    { "pair": ["preference:snake", "preference:camel"], "heat": 80 },
+    { "pair": ["tech:php", "tech:js"], "heat": 80 },
+    { "pair": ["preference:scrum", "preference:kanban"], "heat": 75 },
+    { "pair": ["tech:python", "tech:js"], "heat": 70 },
+    { "pair": ["tech:docker", "tech:k8s"], "heat": 65 }
+  ]
 }
-

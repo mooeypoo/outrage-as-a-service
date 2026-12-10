@@ -1,3 +1,5 @@
+import { editionParam } from './edition';
+
 export function readRawParams() {
   if (typeof window === 'undefined') {
     return { cat: null, s: null, itemsArray: [] };
@@ -8,7 +10,7 @@ export function readRawParams() {
   const cat = params.get('cat');
   const s = params.get('s');
   const i = params.get('i') || '';
-  const itemsArray = i ? i.split(',').filter(Boolean) : [];
+  const itemsArray = i ? i.split(',') : [];
 
   return { cat, s, itemsArray };
 }
@@ -26,6 +28,8 @@ export function writeCanonicalParams(cat, statementId, itemKeys) {
   if (Array.isArray(itemKeys) && itemKeys.length) {
     params.set('i', itemKeys.join(','));
   }
+  const ed = editionParam();
+  if (ed) params.set('ed', ed);
 
   const query = params.toString();
   const newUrl = `${basePath}${query ? `?${query}` : ''}${hash}`;
@@ -36,6 +40,6 @@ export function writeCanonicalParams(cat, statementId, itemKeys) {
     window.history.replaceState({}, '', newUrl);
   }
 
-  return newUrl;
+  // Absolute, so "Copy URL" and native share hand out a link that works elsewhere.
+  return `${url.origin}${newUrl}`;
 }
-

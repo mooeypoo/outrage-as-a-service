@@ -13,7 +13,7 @@
     {
       "id": "f3",
       "slots": ["food", "people"],
-      "template": "Is {food} technically a sandwich? {people} are at war."
+      "template": "Is {food} technically a sandwich? {people} are [[at war]]."
     },
     {
       "id": "f4",
@@ -23,22 +23,22 @@
     {
       "id": "f5",
       "slots": ["food", "method", "people"],
-      "template": "If you make {food} with {method}, {people} would like a word."
+      "template": "If you make {food} with {method}, {people} [[would like a word]]."
     },
     {
       "id": "f6",
       "slots": ["food", "food", "people"],
-      "template": "Scientists confirm {food} and {food} are the same thing. {people} refuse to accept it."
+      "template": "Scientists confirm {food} and {food} are the same thing. {people} [[refuse to accept it]]."
     },
     {
       "id": "f7",
       "slots": ["people", "food", "food"],
-      "template": "{people} who like {food} also like {food}, study finds. Coincidence?"
+      "template": "{people} who like {food} also like {food}, study finds. [[Coincidence?]]"
     },
     {
       "id": "f8",
       "slots": ["people", "food", "people"],
-      "template": "{people} caught putting {food} on everything. {people} are calling the authorities."
+      "template": "{people} caught putting {food} on everything. {people} are [[calling the authorities]]."
     }
   ]
 }

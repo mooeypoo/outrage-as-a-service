@@ -52,5 +52,15 @@
       "badges": "Gamified Achievement Badges",
       "gratitude": "Mandatory Gratitude Channels"
     }
-  }
+  },
+  "feuds": [
+    { "pair": ["practice:rto", "practice:wfh"], "heat": 98 },
+    { "pair": ["people:ceos", "people:remote"], "heat": 95 },
+    { "pair": ["people:genz", "people:boomers"], "heat": 92 },
+    { "pair": ["practice:fourday", "practice:hustle"], "heat": 90 },
+    { "pair": ["practice:quiet", "practice:hustle"], "heat": 90 },
+    { "pair": ["people:millennials", "people:genz"], "heat": 75 },
+    { "pair": ["practice:rto", "practice:hybrid"], "heat": 75 },
+    { "pair": ["practice:slack", "practice:email"], "heat": 70 }
+  ]
 }

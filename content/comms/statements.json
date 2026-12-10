@@ -7,7 +7,7 @@
         "format",
         "phrase"
       ],
-      "template": "{people} are done apologizing. From now on, every crisis gets {format} that just say {phrase} in Comic Sans."
+      "template": "{people} are done apologizing. From now on, every crisis gets {format} that just say {phrase} [[in Comic Sans]]."
     },
     {
       "id": "c2",
@@ -16,7 +16,7 @@
         "format",
         "phrase"
       ],
-      "template": "Leaked: {people} spent 11 weeks, $400K and two therapists on {format} that just say {phrase}."
+      "template": "Leaked: {people} spent 11 weeks, [[$400K and two therapists]] on {format} that just say {phrase}."
     },
     {
       "id": "c3",
@@ -24,7 +24,7 @@
         "people",
         "incident"
       ],
-      "template": "{people} insist {incident} was “a misinterpretation,” announce fines for everyone who interpreted it."
+      "template": "{people} insist {incident} was “a misinterpretation,” [[announce fines]] for everyone who interpreted it."
     },
     {
       "id": "c4",
@@ -33,7 +33,7 @@
         "incident",
         "format"
       ],
-      "template": "{people} solve {incident} with {format}, a ring light and a single perfectly timed tear. Industry calls it “a masterclass.”"
+      "template": "{people} solve {incident} with {format}, a ring light and a single perfectly timed tear. Industry calls it “[[a masterclass]].”"
     },
     {
       "id": "c5",
@@ -42,7 +42,7 @@
         "incident",
         "format"
       ],
-      "template": "{people} disclose {incident} via {format} at 4:59 p.m. on Christmas Eve, in Latin. Insist it’s a coincidence."
+      "template": "{people} disclose {incident} via {format} at 4:59 p.m. on Christmas Eve, [[in Latin]]. Insist it’s a coincidence."
     },
     {
       "id": "c6",
@@ -50,7 +50,7 @@
         "phrase",
         "people"
       ],
-      "template": "{phrase} is the most dangerous phrase in human history, and {people} say it 4,000 times a day."
+      "template": "{phrase} is the [[most dangerous phrase]] in human history, and {people} say it 4,000 times a day."
     },
     {
       "id": "c7",
@@ -60,7 +60,7 @@
         "incident",
         "people"
       ],
-      "template": "{people} blame {people} for {incident}. {people} blame Mercury being in retrograde."
+      "template": "{people} blame {people} for {incident}. {people} blame [[Mercury being in retrograde]]."
     },
     {
       "id": "c8",
@@ -68,7 +68,7 @@
         "people",
         "format"
       ],
-      "template": "Hot take: apologizing is for the weak. {people} now respond to every crisis with {format} and aggressive eye contact."
+      "template": "Hot take: apologizing is for the weak. {people} now respond to every crisis with {format} and [[aggressive eye contact]]."
     },
     {
       "id": "c9",
@@ -76,7 +76,7 @@
         "people",
         "format"
       ],
-      "template": "{people} unveil a 14-step approval process for {format}. Final sign-off expected after the heat death of the universe."
+      "template": "{people} unveil a 14-step approval process for {format}. Final sign-off expected after the [[heat death of the universe]]."
     },
     {
       "id": "c10",
@@ -84,7 +84,7 @@
         "format",
         "people"
       ],
-      "template": "Unpopular opinion: {format} are a scam invented by {people} in 1847 to avoid doing real work."
+      "template": "Unpopular opinion: {format} are [[a scam]] invented by {people} in 1847 to avoid doing real work."
     },
     {
       "id": "c11",
@@ -92,7 +92,7 @@
         "incident",
         "people"
       ],
-      "template": "“We deeply regret {incident}. We regret even more that you found out.” — {people}, from a yacht"
+      "template": "“We deeply regret {incident}. We regret even more [[that you found out]].” — {people}, from a yacht"
     },
     {
       "id": "c12",
@@ -102,7 +102,7 @@
         "incident",
         "phrase"
       ],
-      "template": "{people} quietly delete {format} about {incident}, replace them with {phrase} and a photo of a golden retriever."
+      "template": "{people} quietly delete {format} about {incident}, replace them with {phrase} and a photo of [[a golden retriever]]."
     },
     {
       "id": "c13",
@@ -111,7 +111,7 @@
         "people",
         "format"
       ],
-      "template": "Study: 0% of employees read {format}. {people} respond by sending {format} every 15 minutes, including on weekends."
+      "template": "Study: 0% of employees read {format}. {people} respond by sending {format} [[every 15 minutes]], including on weekends."
     },
     {
       "id": "c14",
@@ -119,7 +119,7 @@
         "people",
         "phrase"
       ],
-      "template": "{people} confirm {phrase} legally counts as an apology, a resignation and a marriage proposal."
+      "template": "{people} confirm {phrase} legally counts as an apology, a resignation and [[a marriage proposal]]."
     },
     {
       "id": "c15",
@@ -127,7 +127,7 @@
         "people",
         "incident"
       ],
-      "template": "{people} pitch {incident} as “a bold new chapter,” demand a standing ovation, get one out of fear."
+      "template": "{people} pitch {incident} as “a bold new chapter,” demand a standing ovation, get one [[out of fear]]."
     },
     {
       "id": "c16",
@@ -136,7 +136,7 @@
         "people",
         "incident"
       ],
-      "template": "Comms is easy: just say {phrase} until everyone involved retires, says {people}, minutes before {incident}."
+      "template": "Comms is easy: just say {phrase} until everyone involved retires, says {people}, [[minutes before {incident}]]."
     }
   ]
 }

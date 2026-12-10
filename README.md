@@ -4,11 +4,12 @@ A lightweight parody “publication” that generates ragebait-style comparative
 
 ### URL parameters and canonical links
 
-The home view is driven by three query parameters:
+The home view is driven by these query parameters:
 
 - **cat**: category key (for example `tech`)
 - **s**: statement id within that category (for example `t1`)
 - **i**: comma-separated item keys, aligned with the statement’s `slots` (for example `react,vue`)
+- **ed** (optional): the edition to render, for example `broadsheet`. Left out for the default tabloid edition.
 
 Examples:
 
@@ -116,6 +117,48 @@ Default structure:
   - If `i[n]` is a valid key under `items.types[slotType]`, it is used.
   - Otherwise, a key is randomized from the available keys for that slot type.
 - Templates use `{slotType}` placeholders, for example `{tech}`. Placeholders are replaced in order, so repeated slot types will map to the correct items for that statement.
+- Wrap the punchline in `[[ ]]` to choose what the tabloid highlights, for example `{people} demand {practice}. [[{people} demand the exact opposite.]]`. One emphasis per template; it can contain placeholders. The markers never appear in the text, and the broadsheet edition doesn't highlight anything. Templates without markers highlight the last filled-in word, for example "Actual Backend Engineers use Tabs over **Spaces**."
+- Randomly filled slots avoid repeating the same item twice in one headline, and about half the time are built around a known feud (see below).
+- Readers can also choose the template and every word themselves from the **Pick the fight yourself** panel above the headline. Their choices go into the URL like any other story.
+
+### Outrage Index and feuds
+
+Every story shows an **Outrage Index** from 1 to 100. It is worked out from the story itself, so a shared link always shows the same score (and the same byline and timestamp).
+
+You control it with two optional content fields:
+
+- **`feuds`** in `items.json`: word pairs that are known fights. Each entry names two items as `"type:key"` and gives a `heat` from 0 to 100. Pairs can be the same type (`tabs` vs `spaces`) or different types (`Illustrators` vs `AI Image Generators`).
+
+  ```json
+  "feuds": [
+    { "pair": ["preference:tbs", "preference:sps"], "heat": 98 },
+    { "pair": ["people:sec", "tech:ai"], "heat": 82 }
+  ]
+  ```
+
+- **`heat`** on a statement in `statements.json`: a base score for templates that are spicier than average.
+
+  ```json
+  { "id": "w4", "slots": ["perk", "people"], "heat": 70, "template": "..." }
+  ```
+
+How the score is worked out (`src/lib/outrage.js`):
+
+1. Base heat is the higher of the statement's `heat` (default 45) and the heat of the strongest feud present in the headline.
+2. A small wobble (−6 to +8), seeded from the URL, is added so stories don't all read the same number.
+3. The tabloid's label above the headline follows the score: *You decide*, *Exclusive*, *Shock*, *Fury*, then *Meltdown* at 90 and above.
+
+When a story contains a feud, the meter names it ("Known feud: Tabs vs Spaces") and the subheading pits the two sides against each other. Feuds also show up in the picker's **Known feuds** list for every template that has slots for both sides.
+
+To tune how often random stories use a feud, change `FEUD_CHANCE` in `src/lib/outrage.js`.
+
+### Validating content
+
+```bash
+npm run validate
+```
+
+This checks that every slot type exists, that each template has a placeholder for every slot, that feud refs point at real items, and that heat values are 0–100. It also warns about feuds that no template can show. It runs automatically before `npm run build`.
 
 ### Dark / light mode
 
@@ -128,28 +171,27 @@ Default structure:
   - Updates `data-theme`.
   - Persists the choice back to `localStorage` so it is remembered between visits.
 
-### Theme registry and layouts
+### Editions (themes)
 
-Themes live under `src/themes`:
+The site comes in two editions that readers switch between from the nav bar:
 
-- `registry.js` – returns the list of available themes.
-- `defaultTheme.js` – defines a single default theme.
-- `DefaultLayout.vue` – the layout wrapper for that theme.
+- **Tabloid** (default): red masthead, Anton headlines, a yellow highlight on the second clause of the headline, and a striped Outrage Index.
+- **Broadsheet**: a blackletter "The Daily Outrage" nameplate, Libre Caslon type, justified columns with a drop cap. Both editions keep the parody label in the masthead.
 
-Each theme object has:
+The chosen edition is saved in `localStorage.edition`. It is also added to the URL as `ed=broadsheet`, so a shared link opens in the edition it was shared from. That doesn't overwrite the reader's own saved choice.
 
-- `id`: unique identifier.
-- `label`: human-readable name.
-- `layout`: Vue component used to wrap the app.
-- `tokens`: optional design tokens, for example the publication name and tagline.
+Files:
 
-To add a new theme:
+- `src/lib/edition.js`: current edition, persistence and URL handling. `EDITIONS` lists valid ids.
+- `src/themes/registry.js`: the list of themes. The first is the default.
+- `src/themes/tabloidTheme.js`, `src/themes/broadsheetTheme.js`: `{ id, label, layout, tokens }`. Tokens hold the publication name, tagline and so on.
+- `src/themes/TabloidLayout.vue`, `src/themes/BroadsheetLayout.vue`: masthead, nav and footer for each edition.
+- `src/main.css`: colour, font and size tokens for each edition and colour mode (`data-edition` × `data-theme` on `<html>`).
+- `src/themes/editions.css`: the details for each edition that are more than a token (kicker style, drop cap, columns, meter stripes).
 
-1. Create a new layout component (for example `ModernLayout.vue`).
-2. Create a new theme definition (for example `modernTheme.js`) exporting `{ id, label, layout, tokens }`.
-3. Import and add it to the list in `src/themes/registry.js`.
+Fonts are self-hosted through `@fontsource` packages and imported in `src/main.js`.
 
-The app will automatically use the first theme in the registry, and you can extend the UI later to expose theme switching if desired.
+To add an edition, add its id to `EDITIONS`, create a theme file and layout, register it, and add its tokens to `main.css` and any details to `editions.css`. Then add a button to `src/components/EditionToggle.vue`.
 
 ### Running locally
 

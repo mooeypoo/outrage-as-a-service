@@ -82,5 +82,16 @@
       "aiad": "the AI-Generated Ad",
       "logo": "the New Logo"
     }
-  }
+  },
+  "feuds": [
+    { "pair": ["incident:layoffs", "phrase:family"], "heat": 99 },
+    { "pair": ["format:friday", "incident:layoffs"], "heat": 98 },
+    { "pair": ["format:notes", "phrase:ifanyone"], "heat": 95 },
+    { "pair": ["incident:breach", "phrase:seriously"], "heat": 92 },
+    { "pair": ["people:employees", "people:execs"], "heat": 90 },
+    { "pair": ["incident:layoffs", "phrase:rightsizing"], "heat": 90 },
+    { "pair": ["people:journos", "people:pr"], "heat": 85 },
+    { "pair": ["incident:hotmic", "phrase:context"], "heat": 85 },
+    { "pair": ["people:ceopod", "incident:podcast"], "heat": 85 }
+  ]
 }

@@ -100,5 +100,16 @@
       "revenue": "Revenue (lol)",
       "aura": "Aura"
     }
-  }
+  },
+  "feuds": [
+    { "pair": ["people:copy", "tactic:aicopy"], "heat": 95 },
+    { "pair": ["metric:vanity", "metric:revenue"], "heat": 90 },
+    { "pair": ["people:gurus", "tactic:broetry"], "heat": 85 },
+    { "pair": ["metric:vibes", "metric:roas"], "heat": 85 },
+    { "pair": ["channel:seo", "channel:paid"], "heat": 80 },
+    { "pair": ["metric:impressions", "metric:pipeline"], "heat": 80 },
+    { "pair": ["channel:li", "channel:tiktok"], "heat": 75 },
+    { "pair": ["metric:followers", "metric:ltv"], "heat": 75 },
+    { "pair": ["channel:email", "channel:sms"], "heat": 70 }
+  ]
 }

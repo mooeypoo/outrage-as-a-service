@@ -28,9 +28,11 @@ defineProps({
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 0.85rem;
+  gap: 0.25rem 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
   color: var(--color-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .author {

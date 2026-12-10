@@ -52,5 +52,17 @@
       "blobs": "Corporate Blob Illustrations",
       "pastel": "Pastel Palettes"
     }
-  }
+  },
+  "feuds": [
+    { "pair": ["people:illus", "tool:aigen"], "heat": 98 },
+    { "pair": ["style:comic", "style:helvetica"], "heat": 95 },
+    { "pair": ["style:serif", "style:sans"], "heat": 90 },
+    { "pair": ["tool:figma", "tool:sketch"], "heat": 85 },
+    { "pair": ["style:flat", "style:skeuo"], "heat": 85 },
+    { "pair": ["style:minimal", "style:maximal"], "heat": 85 },
+    { "pair": ["people:devs", "people:ux"], "heat": 80 },
+    { "pair": ["tool:canva", "tool:indesign"], "heat": 80 },
+    { "pair": ["people:clients", "style:whitespace"], "heat": 80 },
+    { "pair": ["style:rounded", "style:sharp"], "heat": 75 }
+  ]
 }

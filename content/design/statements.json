@@ -13,7 +13,7 @@
     {
       "id": "d3",
       "slots": ["people", "style"],
-      "template": "{people} are furious about {style}, and honestly? They should be."
+      "template": "{people} are furious about {style}, and honestly? [[They should be]]."
     },
     {
       "id": "d4",
@@ -23,7 +23,7 @@
     {
       "id": "d5",
       "slots": ["style", "people"],
-      "template": "{style} was a mistake. {people} finally say what we were all thinking."
+      "template": "{style} was [[a mistake]]. {people} finally say what we were all thinking."
     },
     {
       "id": "d6",
@@ -38,7 +38,7 @@
     {
       "id": "d8",
       "slots": ["people", "style", "people"],
-      "template": "{people} asked for “more {style}.” {people} are still recovering."
+      "template": "{people} asked for “more {style}.” {people} are [[still recovering]]."
     }
   ]
 }

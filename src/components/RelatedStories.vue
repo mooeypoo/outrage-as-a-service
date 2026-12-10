@@ -13,8 +13,9 @@
 
 <script setup>
 import { ref, watch, onMounted } from 'vue';
-import { randomItem, randomKeyFromObject } from '../lib/random';
+import { randomItem } from '../lib/random';
 import { renderTemplate } from '../lib/renderTemplate';
+import { pickItemKeys } from '../lib/outrage';
 
 const props = defineProps({
   items: {
@@ -24,6 +25,10 @@ const props = defineProps({
   statements: {
     type: Array,
     required: true
+  },
+  feuds: {
+    type: Array,
+    default: () => []
   }
 });
 
@@ -35,10 +40,7 @@ function makeStory(idPrefix) {
   const st = randomItem(props.statements);
   if (!st) return null;
   const slots = st.slots || [];
-  const itemKeys = slots.map((slotType) => {
-    const map = props.items.types?.[slotType] || {};
-    return randomKeyFromObject(map);
-  });
+  const itemKeys = pickItemKeys(slots, props.items.types || {}, { feuds: props.feuds });
   const headline = renderTemplate(st.template, slots, props.items.types || {}, itemKeys);
   return {
     id: `${idPrefix}-${st.id}-${itemKeys.join('-')}`,
@@ -58,7 +60,7 @@ function refreshStories() {
 }
 
 watch(
-  () => [props.items, props.statements],
+  () => [props.items, props.statements, props.feuds],
   () => {
     refreshStories();
   },
@@ -77,7 +79,7 @@ onMounted(() => {
 }
 
 h2 {
-  font-size: 0.95rem;
+  font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   margin: 0 0 0.75rem;
@@ -90,7 +92,7 @@ ul {
 }
 
 li + li {
-  margin-top: 0.25rem;
+  margin-top: 0.6rem;
 }
 
 button {
@@ -102,6 +104,7 @@ button {
   text-align: left;
   cursor: pointer;
   color: var(--color-text);
+  line-height: 1.35;
 }
 
 button:hover {

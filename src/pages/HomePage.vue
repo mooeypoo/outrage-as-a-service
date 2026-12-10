@@ -4,6 +4,7 @@
       :categories="categories"
       :category-key="categoryKey"
       :headline="headline"
+      :headline-parts="headlineParts"
       :subheadline="subheadline"
       :author="author"
       :published-label="publishedLabel"
@@ -11,9 +12,14 @@
       :canonical-url="canonicalUrl"
       :items="itemsData"
       :statements="statements"
+      :feuds="feuds"
+      :statement-id="currentStatement ? currentStatement.id : ''"
+      :item-keys="currentItemKeys"
+      :outrage="outrage"
       @update:categoryKey="onCategoryChange"
       @randomize="onRandomize"
       @select-related="onSelectRelated"
+      @rig="onRig"
     />
   </section>
   <section v-else>
@@ -22,13 +28,15 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import ArticlePage from '../components/ArticlePage.vue';
 import { loadIndex, loadCategoryItems, loadCategoryStatements } from '../lib/contentLoader';
 import { readRawParams, writeCanonicalParams } from '../lib/params';
-import { randomItem, randomKeyFromObject } from '../lib/random';
-import { renderTemplate } from '../lib/renderTemplate';
+import { randomItem } from '../lib/random';
+import { renderTemplate, renderHeadlineParts } from '../lib/renderTemplate';
 import { relativePublishedLabel } from '../lib/time';
+import { rngFromSeed, storySeed } from '../lib/seed';
+import { computeOutrage, parseRef, pickItemKeys } from '../lib/outrage';
 
 const emit = defineEmits(['update-categories']);
 
@@ -39,36 +47,71 @@ const statements = ref([]);
 const currentStatement = ref(null);
 const currentItemKeys = ref([]);
 const headline = ref('');
+const headlineParts = ref({ before: '', emphasis: '', after: '' });
 const subheadline = ref('');
 const paragraphs = ref([]);
 const canonicalUrl = ref(window.location.href);
 
 const ready = ref(false);
 
-const author = computed(() => {
-  const pool = ['Staff Algorithm', 'Opinion Desk', 'Anonymous Engineer'];
-  return pool[Math.floor(Math.random() * pool.length)];
-});
+const feuds = computed(() => itemsData.value.feuds || []);
 
-const publishedLabel = computed(() => relativePublishedLabel());
+// Everything "random" about a rendered story is seeded from its URL parts,
+// so a shared link shows the same byline, timestamp and outrage score.
+const seed = computed(() =>
+  storySeed(categoryKey.value, currentStatement.value?.id, currentItemKeys.value)
+);
+
+const AUTHORS = [
+  'Staff Algorithm',
+  'Opinion Desk',
+  'Anonymous Engineer',
+  'Our Correspondent for Hot Takes',
+  'A Concerned Thought Leader',
+  'The Comments Section'
+];
+
+const author = computed(() => randomItem(AUTHORS, rngFromSeed(`author|${seed.value}`)));
+
+const publishedLabel = computed(() => relativePublishedLabel(rngFromSeed(`time|${seed.value}`)));
+
+const outrage = computed(() => {
+  const st = currentStatement.value;
+  if (!st) return { score: 0, label: '', feudLabel: '' };
+  const slots = st.slots || [];
+  const result = computeOutrage({
+    statement: st,
+    slots,
+    itemKeys: currentItemKeys.value,
+    feuds: feuds.value,
+    seed: seed.value
+  });
+  const types = itemsData.value.types || {};
+  const feudLabel = result.feud
+    ? result.feud.pair
+        .map((ref) => {
+          const { type, key } = parseRef(ref);
+          return types[type]?.[key] || key;
+        })
+        .join(' vs ')
+    : '';
+  return { ...result, feudLabel };
+});
 
 function chooseStatement(rawS, allStatements) {
   const found = allStatements.find((s) => s.id === rawS);
   return found || randomItem(allStatements);
 }
 
+// Keep any requested keys that are valid for their slot; fill the rest
+// (sometimes with a known feud, see FEUD_CHANCE in lib/outrage.js).
 function resolveItemsForSlots(rawItemsArray, slots, types) {
-  const keys = [];
-  slots.forEach((slotType, index) => {
+  const fixed = slots.map((slotType, index) => {
     const typeMap = types[slotType] || {};
     const candidate = rawItemsArray[index];
-    if (candidate && Object.prototype.hasOwnProperty.call(typeMap, candidate)) {
-      keys.push(candidate);
-    } else {
-      keys.push(randomKeyFromObject(typeMap));
-    }
+    return candidate && Object.prototype.hasOwnProperty.call(typeMap, candidate) ? candidate : null;
   });
-  return keys;
+  return pickItemKeys(slots, types, { feuds: feuds.value, fixed });
 }
 
 function buildBodyParagraphs(headlineText, displayValues) {
@@ -117,6 +160,7 @@ function applyContentFromState() {
 
   const text = renderTemplate(st.template, slots, itemsTypes, itemKeys);
   headline.value = text;
+  headlineParts.value = renderHeadlineParts(st.template, slots, itemsTypes, itemKeys);
 
   const displayValues = slots.map((slotType, index) => {
     const typeMap = itemsTypes[slotType] || {};
@@ -124,7 +168,15 @@ function applyContentFromState() {
     return typeMap[key] || key || '';
   });
 
-  subheadline.value = `Readers pit ${displayValues[0]} against ${displayValues[1] || displayValues[0]} yet again.`;
+  // When the story contains a known feud, the subheadline names the actual fight.
+  const feudLabels = outrage.value.feud
+    ? outrage.value.feud.pair.map((ref) => {
+        const { type, key } = parseRef(ref);
+        return itemsTypes[type]?.[key] || key;
+      })
+    : null;
+  const [sideA, sideB] = feudLabels || [displayValues[0], displayValues[1] || displayValues[0]];
+  subheadline.value = `Readers pit ${sideA} against ${sideB} yet again.`;
   paragraphs.value = buildBodyParagraphs(text, displayValues);
 
   canonicalUrl.value = writeCanonicalParams(categoryKey.value, st.id, itemKeys);
@@ -156,6 +208,14 @@ function onRandomize() {
   applyContentFromState();
 }
 
+function onRig({ statementId, itemKeys }) {
+  const st = statements.value.find((s) => s.id === statementId);
+  if (!st) return;
+  currentStatement.value = st;
+  currentItemKeys.value = resolveItemsForSlots(itemKeys || [], st.slots || [], itemsData.value.types || {});
+  applyContentFromState();
+}
+
 function onSelectRelated(story) {
   const st = statements.value.find((s) => s.id === story.statementId);
   if (!st) return;
@@ -163,10 +223,6 @@ function onSelectRelated(story) {
   currentItemKeys.value = story.itemKeys;
   applyContentFromState();
 }
-
-watch(categoryKey, () => {
-  // No-op hook placeholder if future side effects are needed.
-});
 
 onMounted(() => {
   initializeFromUrl();

@@ -1,5 +1,5 @@
 <template>
-  <div class="body">
+  <div class="article-body">
     <p v-for="(para, idx) in paragraphs" :key="idx">
       {{ para }}
     </p>
@@ -16,9 +16,10 @@ defineProps({
 </script>
 
 <style scoped>
-.body {
-  font-size: 0.98rem;
+.article-body {
+  font-size: 1.05rem;
   line-height: 1.7;
+  max-width: 68ch;
   margin-bottom: 1.5rem;
 }
 
@@ -26,7 +27,7 @@ p {
   margin: 0 0 0.75rem;
 }
 
-.body p::first-letter {
+.article-body p::first-letter {
   text-transform: uppercase;
 }
 </style>

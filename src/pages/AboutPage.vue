@@ -18,7 +18,7 @@
 </template>
 
 <script setup>
-const repoUrl = 'https://github.com/your-org/outrage-as-a-service';
+const repoUrl = 'https://github.com/mooeypoo/outrage-as-a-service';
 </script>
 
 <style scoped>
@@ -29,8 +29,10 @@ const repoUrl = 'https://github.com/your-org/outrage-as-a-service';
 }
 
 h1 {
-  font-family: 'Times New Roman', 'Times', serif;
-  font-size: 1.6rem;
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
   margin-bottom: 1rem;
 }
 

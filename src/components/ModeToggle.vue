@@ -31,8 +31,9 @@ onMounted(() => {
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-muted);
-  font-size: 0.75rem;
-  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  min-height: 36px;
   cursor: pointer;
 }
 </style>
