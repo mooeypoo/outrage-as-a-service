@@ -1,0 +1,44 @@
+{
+  "statements": [
+    {
+      "id": "w1",
+      "slots": ["people", "practice", "people"],
+      "template": "{people} demand {practice}. {people} demand the exact opposite."
+    },
+    {
+      "id": "w2",
+      "slots": ["practice", "practice"],
+      "template": "Experts warn {practice} is destroying productivity. {practice} is the only answer."
+    },
+    {
+      "id": "w3",
+      "slots": ["people", "perk", "practice"],
+      "template": "{people} say {perk} doesn’t make up for {practice}."
+    },
+    {
+      "id": "w4",
+      "slots": ["perk", "people"],
+      "template": "Company replaces raises with {perk}; {people} are thrilled, says company."
+    },
+    {
+      "id": "w5",
+      "slots": ["people", "practice"],
+      "template": "{people} are secretly sabotaging {practice}, report claims."
+    },
+    {
+      "id": "w6",
+      "slots": ["people", "practice", "practice"],
+      "template": "Study: {people} who embrace {practice} are 40% more likely to talk about {practice}."
+    },
+    {
+      "id": "w7",
+      "slots": ["practice", "people"],
+      "template": "{practice} is dead. {people} just haven’t been told yet."
+    },
+    {
+      "id": "w8",
+      "slots": ["people", "practice", "perk"],
+      "template": "Bold new strategy: {people} announce {practice}, offer {perk} to soften the blow."
+    }
+  ]
+}

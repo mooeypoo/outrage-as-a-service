@@ -1,0 +1,44 @@
+{
+  "statements": [
+    {
+      "id": "d1",
+      "slots": ["people", "style", "style"],
+      "template": "{people} agree: {style} is over. {style} is back."
+    },
+    {
+      "id": "d2",
+      "slots": ["people", "tool", "tool"],
+      "template": "Real {people} don’t use {tool}. They use {tool}."
+    },
+    {
+      "id": "d3",
+      "slots": ["people", "style"],
+      "template": "{people} are furious about {style}, and honestly? They should be."
+    },
+    {
+      "id": "d4",
+      "slots": ["people", "tool", "style"],
+      "template": "Why {people} who still use {tool} will never understand {style}."
+    },
+    {
+      "id": "d5",
+      "slots": ["style", "people"],
+      "template": "{style} was a mistake. {people} finally say what we were all thinking."
+    },
+    {
+      "id": "d6",
+      "slots": ["people", "style", "style"],
+      "template": "Leaked memo: {people} ordered to replace {style} with {style} by Friday."
+    },
+    {
+      "id": "d7",
+      "slots": ["style", "tool"],
+      "template": "Can you even call yourself a designer if you’ve never made {style} in {tool}?"
+    },
+    {
+      "id": "d8",
+      "slots": ["people", "style", "people"],
+      "template": "{people} asked for “more {style}.” {people} are still recovering."
+    }
+  ]
+}

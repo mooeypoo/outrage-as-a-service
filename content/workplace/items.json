@@ -1,0 +1,56 @@
+{
+  "types": {
+    "people": {
+      "ceos": "CEOs",
+      "mids": "Middle Managers",
+      "hr": "HR Departments",
+      "interns": "Interns",
+      "genz": "Gen Z Employees",
+      "millennials": "Millennials",
+      "boomers": "Boomers",
+      "consultants": "Consultants",
+      "execs": "Executives",
+      "remote": "Remote Workers",
+      "recruiters": "Recruiters",
+      "coaches": "Leadership Coaches",
+      "ics": "Individual Contributors"
+    },
+    "practice": {
+      "rto": "Return to Office",
+      "wfh": "Remote Work",
+      "hybrid": "Hybrid Work",
+      "fourday": "Four-Day Work Weeks",
+      "open": "Open Offices",
+      "standups": "Daily Standups",
+      "okrs": "OKRs",
+      "kpis": "KPIs",
+      "allhands": "All-Hands Meetings",
+      "offsites": "Offsites",
+      "pto": "Unlimited PTO",
+      "hotdesk": "Hot Desking",
+      "reorgs": "Reorgs",
+      "synergy": "Synergy",
+      "cameras": "Cameras-On Policies",
+      "slack": "Slack",
+      "email": "Email",
+      "meetings": "Meetings That Could Have Been Emails",
+      "quiet": "Quiet Quitting",
+      "hustle": "Hustle Culture",
+      "casual": "Casual Fridays"
+    },
+    "perk": {
+      "kombucha": "Kombucha on Tap",
+      "pingpong": "Ping Pong Tables",
+      "beanbags": "Beanbag Chairs",
+      "naps": "Nap Pods",
+      "hoodies": "Branded Hoodies",
+      "wellness": "Wellness Webinars",
+      "lunch": "Free Lunch",
+      "pizza": "Pizza Parties",
+      "yoga": "Lunchtime Yoga",
+      "dogs": "Office Dogs",
+      "badges": "Gamified Achievement Badges",
+      "gratitude": "Mandatory Gratitude Channels"
+    }
+  }
+}

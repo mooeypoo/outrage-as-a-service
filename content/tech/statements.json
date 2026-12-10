@@ -16,12 +16,12 @@
       "template": "{people} who use {tech} prefer {preference}."
     },
     {
-      "id": "p1",
+      "id": "p2",
       "slots": ["tech", "tech"],
       "template": "If you want to succeed in {tech}, you have to stop using {tech}."
     },
     {
-      "id": "p1",
+      "id": "p3",
       "slots": ["people", "preference", "preference"],
       "template": "Actual {people} use {preference} over {preference}."
     }

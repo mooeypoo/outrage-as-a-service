@@ -1,0 +1,58 @@
+{
+  "types": {
+    "people": {
+      "chefs": "Chefs",
+      "foodies": "Foodies",
+      "home": "Home Cooks",
+      "baristas": "Baristas",
+      "critics": "Food Critics",
+      "parents": "Parents",
+      "vegans": "Vegans",
+      "carnivores": "Carnivores",
+      "toddlers": "Toddlers",
+      "sommeliers": "Sommeliers",
+      "gymbros": "Gym Bros",
+      "grandmas": "Grandmas",
+      "influencers": "Food Influencers",
+      "brunch": "Brunch Enthusiasts"
+    },
+    "food": {
+      "pineapple": "Pineapple on Pizza",
+      "avotoast": "Avocado Toast",
+      "kale": "Kale",
+      "sourdough": "Sourdough",
+      "cilantro": "Cilantro",
+      "oatmilk": "Oat Milk",
+      "almondmilk": "Almond Milk",
+      "ketchup": "Ketchup",
+      "mayo": "Mayonnaise",
+      "kombucha": "Kombucha",
+      "sushi": "Sushi",
+      "tacos": "Tacos",
+      "cereal": "Cereal",
+      "hotdogs": "Hot Dogs",
+      "truffle": "Truffle Oil",
+      "quinoa": "Quinoa",
+      "raisins": "Raisins in Cookies",
+      "welldone": "Well-Done Steak",
+      "pumpkin": "Pumpkin Spice",
+      "olives": "Olives",
+      "cheese": "Cheese",
+      "candycorn": "Candy Corn"
+    },
+    "method": {
+      "airfryer": "an Air Fryer",
+      "microwave": "a Microwave",
+      "castiron": "Cast Iron",
+      "pressure": "a Pressure Cooker",
+      "grill": "a Grill",
+      "sousvide": "Sous Vide",
+      "raw": "No Cooking at All",
+      "hands": "Your Bare Hands",
+      "chopsticks": "Chopsticks",
+      "deepfry": "a Deep Fryer",
+      "blender": "a Blender",
+      "toaster": "a Toaster"
+    }
+  }
+}

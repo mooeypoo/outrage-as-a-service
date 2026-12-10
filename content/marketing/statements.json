@@ -1,0 +1,137 @@
+{
+  "statements": [
+    {
+      "id": "m1",
+      "slots": [
+        "channel",
+        "people"
+      ],
+      "template": "{channel} is dead. I know because I personally killed it. You’re welcome, {people}."
+    },
+    {
+      "id": "m2",
+      "slots": [
+        "people",
+        "tactic"
+      ],
+      "template": "Unpopular opinion: {people} who don’t use {tactic} should be banned from owning a laptop. Agree? 👇"
+    },
+    {
+      "id": "m3",
+      "slots": [
+        "people",
+        "tactic",
+        "metric"
+      ],
+      "template": "I fired my entire team of {people} and replaced them with {tactic} and a houseplant. {metric} went up 9,000%. The houseplant got promoted."
+    },
+    {
+      "id": "m4",
+      "slots": [
+        "people",
+        "channel"
+      ],
+      "template": "{people} have been lying to you about {channel} for 400 years. I have proof. The proof is my gut."
+    },
+    {
+      "id": "m5",
+      "slots": [
+        "metric",
+        "metric"
+      ],
+      "template": "If your CMO still tracks {metric}, call the police. Real companies only measure {metric}, and they measure it by hand."
+    },
+    {
+      "id": "m6",
+      "slots": [
+        "channel",
+        "channel"
+      ],
+      "template": "{channel} is the new {channel}. If you disagree, you are personally the reason the economy is collapsing."
+    },
+    {
+      "id": "m7",
+      "slots": [
+        "tactic",
+        "metric"
+      ],
+      "template": "I cried in my car today. Then I realized {tactic} is the secret to {metric}. Then I cried again, but strategically. 🧵"
+    },
+    {
+      "id": "m8",
+      "slots": [
+        "tactic",
+        "metric"
+      ],
+      "template": "My wedding vows were 100% {tactic}. My spouse left me, but {metric} has never been higher."
+    },
+    {
+      "id": "m9",
+      "slots": [
+        "people",
+        "tactic",
+        "channel"
+      ],
+      "template": "BREAKING: {people} declare {tactic} a crime against {channel}. The United Nations has been notified."
+    },
+    {
+      "id": "m10",
+      "slots": [
+        "channel",
+        "people"
+      ],
+      "template": "Comment “{channel}” and I’ll DM you a 400-page PDF proving {people} are a hoax."
+    },
+    {
+      "id": "m11",
+      "slots": [
+        "tactic",
+        "people",
+        "channel"
+      ],
+      "template": "My 3-year-old explained {tactic} better than every {people} I’ve ever hired. They’re now my VP of {channel}."
+    },
+    {
+      "id": "m12",
+      "slots": [
+        "people",
+        "channel"
+      ],
+      "template": "Study: 97% of {people} have never made a single dollar from {channel}. The other 3% are my cousins."
+    },
+    {
+      "id": "m13",
+      "slots": [
+        "metric",
+        "metric"
+      ],
+      "template": "{metric} is a vanity metric. {metric} is the only number that matters. My lawyer will be contacting anyone who disagrees."
+    },
+    {
+      "id": "m14",
+      "slots": [
+        "people",
+        "tactic"
+      ],
+      "template": "{people} who still believe in {tactic} should be legally required to log off and go live in the woods."
+    },
+    {
+      "id": "m15",
+      "slots": [
+        "tactic",
+        "people",
+        "metric"
+      ],
+      "template": "I closed a $4M deal at a funeral using nothing but {tactic}. {people} call it “insensitive.” I call it {metric}."
+    },
+    {
+      "id": "m16",
+      "slots": [
+        "channel",
+        "channel",
+        "people"
+      ],
+      "template": "{channel} should be illegal. {channel} should be mandatory. {people}, pick a side before it’s too late."
+    }
+  ]
+}

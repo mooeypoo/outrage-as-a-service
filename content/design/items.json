@@ -1,0 +1,56 @@
+{
+  "types": {
+    "people": {
+      "ux": "UX Designers",
+      "ui": "UI Designers",
+      "brand": "Brand Designers",
+      "product": "Product Designers",
+      "illus": "Illustrators",
+      "motion": "Motion Designers",
+      "typo": "Typographers",
+      "ad": "Art Directors",
+      "uxr": "UX Researchers",
+      "devs": "Developers",
+      "clients": "Clients",
+      "pms": "Product Managers"
+    },
+    "tool": {
+      "figma": "Figma",
+      "sketch": "Sketch",
+      "ps": "Photoshop",
+      "ai": "Illustrator",
+      "canva": "Canva",
+      "indesign": "InDesign",
+      "framer": "Framer",
+      "procreate": "Procreate",
+      "paper": "Pen and Paper",
+      "whiteboard": "Whiteboards",
+      "mspaint": "MS Paint",
+      "ppt": "PowerPoint",
+      "aigen": "AI Image Generators"
+    },
+    "style": {
+      "flat": "Flat Design",
+      "skeuo": "Skeuomorphism",
+      "neumorph": "Neumorphism",
+      "glass": "Glassmorphism",
+      "brutal": "Brutalism",
+      "minimal": "Minimalism",
+      "maximal": "Maximalism",
+      "y2k": "Y2K Aesthetics",
+      "gradients": "Gradients",
+      "dark": "Dark Mode",
+      "rounded": "Rounded Corners",
+      "sharp": "Sharp Corners",
+      "serif": "Serif Fonts",
+      "sans": "Sans-Serif Fonts",
+      "comic": "Comic Sans",
+      "helvetica": "Helvetica",
+      "whitespace": "Whitespace",
+      "hamburger": "Hamburger Menus",
+      "carousels": "Carousels",
+      "blobs": "Corporate Blob Illustrations",
+      "pastel": "Pastel Palettes"
+    }
+  }
+}
