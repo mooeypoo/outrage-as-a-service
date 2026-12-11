@@ -2,6 +2,8 @@
 
 A lightweight parody “publication” that generates ragebait-style comparative headlines from JSON files. Built with Vue 3, Vite, and static hosting in mind.
 
+Plans, ADRs and content guidelines live in [docs/](./docs/README.md). Before writing or editing content, read the [content guidelines](./docs/content-guidelines.md).
+
 ### URL parameters and canonical links
 
 The home view is driven by these query parameters:
@@ -13,8 +15,8 @@ The home view is driven by these query parameters:
 
 Examples:
 
-- `?cat=tech&s=t1&i=react,vue`
-- `?cat=tech&s=p1&i=backend_engineers,javascript,php`
+- `?cat=tech&s=t4&i=react,vue`
+- `?cat=tech&s=t2&i=beng,tbs`
 
 On load the app:
 
@@ -51,19 +53,23 @@ Default structure:
   {
     "types": {
       "people": {
-        "backend_engineers": "backend engineers",
-        "founders": "founders"
+        "beng": "Backend Engineers",
+        "vibecoders": "Vibe Coders"
       },
-      "tech": {
-        "ai": "AI",
+      "stack": {
         "php": "PHP",
-        "javascript": "JavaScript",
         "react": "React",
         "vue": "Vue"
+      },
+      "preference": {
+        "tbs": "Tabs",
+        "sps": "Spaces"
       }
     }
   }
   ```
+
+  Keep each type semantically coherent (things you *use*, things you *believe in*, style wars you *defend*…) so every template fill stays grammatical. See the [content guidelines](./docs/content-guidelines.md).
 
 - **`content/tech/statements.json`**
 
@@ -71,19 +77,16 @@ Default structure:
   {
     "statements": [
       {
-        "id": "t1",
-        "slots": ["tech", "tech"],
-        "template": "{tech} engineers realize: It’s time to move on to {tech}."
+        "id": "t4",
+        "slots": ["stack", "stack"],
+        "heat": 88,
+        "template": "‘{stack} is dead,’ announce {stack} users [[for the ninth consecutive year]]."
       },
       {
         "id": "t2",
-        "slots": ["tech", "tech"],
-        "template": "{tech} makes no sense anymore. {tech} is what everyone is using."
-      },
-      {
-        "id": "p1",
-        "slots": ["people", "tech", "tech"],
-        "template": "{people} are choosing {tech} over {tech}."
+        "slots": ["people", "preference"],
+        "heat": 80,
+        "template": "Study: 94% of {people} would rather [[defend {preference}]] than attend their own wedding."
       }
     ]
   }
@@ -118,7 +121,7 @@ Default structure:
   - Otherwise, a key is randomized from the available keys for that slot type.
 - Templates use `{slotType}` placeholders, for example `{tech}`. Placeholders are replaced in order, so repeated slot types will map to the correct items for that statement.
 - Wrap the punchline in `[[ ]]` to choose what the tabloid highlights, for example `{people} demand {practice}. [[{people} demand the exact opposite.]]`. One emphasis per template; it can contain placeholders. The markers never appear in the text, and the broadsheet edition doesn't highlight anything. Templates without markers highlight the last filled-in word, for example "Actual Backend Engineers use Tabs over **Spaces**."
-- Randomly filled slots avoid repeating the same item twice in one headline, and about half the time are built around a known feud (see below).
+- Randomly filled slots avoid repeating the same item twice in one headline, and most of the time (`FEUD_CHANCE` in `src/lib/outrage.js`) are built around a known feud (see below).
 - Readers can also choose the template and every word themselves from the **Pick the fight yourself** panel above the headline. Their choices go into the URL like any other story.
 
 ### Outrage Index and feuds
@@ -132,7 +135,7 @@ You control it with two optional content fields:
   ```json
   "feuds": [
     { "pair": ["preference:tbs", "preference:sps"], "heat": 98 },
-    { "pair": ["people:sec", "tech:ai"], "heat": 82 }
+    { "pair": ["people:sec", "fad:ai"], "heat": 82 }
   ]
   ```
 
@@ -152,13 +155,36 @@ When a story contains a feud, the meter names it ("Known feud: Tabs vs Spaces") 
 
 To tune how often random stories use a feud, change `FEUD_CHANCE` in `src/lib/outrage.js`.
 
+### Article bodies and subheadlines (`body` pools)
+
+A category's `statements.json` may carry an optional `body` section that drives the subheadline and the article paragraphs (`src/lib/body.js`). Categories without one fall back to a generic body.
+
+```json
+"body": {
+  "sub": [
+    "{1} and {2} enter year eleven of refusing to let it go."
+  ],
+  "pools": [
+    ["{headline} At press time, the situation was somehow still getting worse."],
+    ["“Honestly, this was never about {2},” explained a consultant who has posted about nothing else since 2019."],
+    ["The matter has been escalated to leadership, which responded decisively by scheduling a meeting with no agenda."],
+    ["Experts recommend logging off. So far, nobody has."]
+  ]
+}
+```
+
+- **`sub`** templates build the subheadline. `{1}` and `{2}` are the two feuding sides (or the story's first two filled-in values when no feud matched). Single-slot stories only use templates that mention at most `{1}`.
+- **`pools`** is an ordered list (lede → quote → escalation → kicker, or any shape you like). Each story draws one paragraph from each pool, seeded from the URL, so a shared link always renders the same article.
+- Paragraph templates may use `{headline}` and `{1}`–`{9}` (the story's filled-in slot values, in order). Templates needing more values than the story has are skipped, so make sure each pool keeps at least one template that works for your smallest statement.
+- Don't write `the {n}` — item names may carry their own article ("The Monolith").
+
 ### Validating content
 
 ```bash
 npm run validate
 ```
 
-This checks that every slot type exists, that each template has a placeholder for every slot, that feud refs point at real items, and that heat values are 0–100. It also warns about feuds that no template can show. It runs automatically before `npm run build`.
+This checks that every slot type exists, that each template has a placeholder for every slot, that feud refs point at real items, that heat values are 0–100, and that `body` pool templates only use valid placeholders. It also warns about feuds that no template can show and body templates no statement can fill. It runs automatically before `npm run build`.
 
 ### Dark / light mode
 

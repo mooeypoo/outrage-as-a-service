@@ -37,6 +37,7 @@ import { renderTemplate, renderHeadlineParts } from '../lib/renderTemplate';
 import { relativePublishedLabel } from '../lib/time';
 import { rngFromSeed, storySeed } from '../lib/seed';
 import { computeOutrage, parseRef, pickItemKeys } from '../lib/outrage';
+import { buildBodyParagraphs, buildSubheadline } from '../lib/body';
 
 const emit = defineEmits(['update-categories']);
 
@@ -44,6 +45,7 @@ const categories = ref([]);
 const categoryKey = ref('');
 const itemsData = ref({ types: {} });
 const statements = ref([]);
+const bodyData = ref(null);
 const currentStatement = ref(null);
 const currentItemKeys = ref([]);
 const headline = ref('');
@@ -114,14 +116,6 @@ function resolveItemsForSlots(rawItemsArray, slots, types) {
   return pickItemKeys(slots, types, { feuds: feuds.value, fixed });
 }
 
-function buildBodyParagraphs(headlineText, displayValues) {
-  const [first = '', second = '', third = ''] = displayValues;
-  return [
-    `${headlineText} At least, that's what today's discourse would have you believe.`,
-    `Proponents of ${second || first} insist that the old ways of ${third || first} are holding the industry back, while critics argue the outrage cycle is mostly branding.`,
-    `Regardless, the comparison between ${first} and ${second || third || first} shows no sign of leaving your feeds any time soon.`
-  ];
-}
 
 async function initializeFromUrl() {
   const indexData = await loadIndex();
@@ -142,6 +136,7 @@ async function initializeFromUrl() {
 
   itemsData.value = items;
   statements.value = stmts.statements || [];
+  bodyData.value = stmts.body || null;
 
   const st = chooseStatement(raw.s, statements.value);
   currentStatement.value = st;
@@ -176,8 +171,12 @@ function applyContentFromState() {
       })
     : null;
   const [sideA, sideB] = feudLabels || [displayValues[0], displayValues[1] || displayValues[0]];
-  subheadline.value = `Readers pit ${sideA} against ${sideB} yet again.`;
-  paragraphs.value = buildBodyParagraphs(text, displayValues);
+  subheadline.value = buildSubheadline(bodyData.value, { sides: [sideA, sideB], seed: seed.value });
+  paragraphs.value = buildBodyParagraphs(bodyData.value, {
+    headline: text,
+    values: displayValues,
+    seed: seed.value
+  });
 
   canonicalUrl.value = writeCanonicalParams(categoryKey.value, st.id, itemKeys);
   ready.value = true;
@@ -191,6 +190,7 @@ async function reloadForCategory(newKey) {
   ]);
   itemsData.value = items;
   statements.value = stmts.statements || [];
+  bodyData.value = stmts.body || null;
   const st = randomItem(statements.value);
   currentStatement.value = st;
   currentItemKeys.value = resolveItemsForSlots([], st.slots || [], itemsData.value.types || {});

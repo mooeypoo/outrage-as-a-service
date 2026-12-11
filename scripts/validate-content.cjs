@@ -63,6 +63,65 @@ for (const { key } of categories) {
     }
   }
 
+  // Body pools (optional): templates may reference {headline} and {1}..{9}.
+  if (statementsFile.body !== undefined) {
+    const body = statementsFile.body;
+    const maxSlots = Math.max(0, ...(statementsFile.statements || []).map((st) => (st.slots || []).length));
+    const minSlots = Math.min(Infinity, ...(statementsFile.statements || []).map((st) => (st.slots || []).length));
+    const checkTemplate = (template, label, { allowHeadline }) => {
+      if (typeof template !== 'string' || !template.trim()) {
+        errors.push(`${label}: must be a non-empty string`);
+        return 0;
+      }
+      let max = 0;
+      for (const m of template.matchAll(/\{([^}]*)\}/g)) {
+        const token = m[1];
+        if (token === 'headline') {
+          if (!allowHeadline) errors.push(`${label}: {headline} is not allowed here`);
+        } else if (/^[1-9]$/.test(token)) {
+          max = Math.max(max, Number(token));
+        } else {
+          errors.push(`${label}: unknown placeholder {${token}} (use {headline} or {1}-{9})`);
+        }
+      }
+      return max;
+    };
+
+    if (body.sub !== undefined) {
+      if (!Array.isArray(body.sub)) errors.push(`${where('statements.json')} body.sub: must be an array`);
+      else body.sub.forEach((t, i) => {
+        const max = checkTemplate(t, `${where('statements.json')} body.sub[${i}]`, { allowHeadline: false });
+        if (max > 2) errors.push(`${where('statements.json')} body.sub[${i}]: subheadlines only have two sides, {1} and {2}`);
+      });
+    }
+
+    if (body.pools !== undefined) {
+      if (!Array.isArray(body.pools) || !body.pools.length) {
+        errors.push(`${where('statements.json')} body.pools: must be a non-empty array of pools`);
+      } else {
+        body.pools.forEach((pool, p) => {
+          if (!Array.isArray(pool) || !pool.length) {
+            errors.push(`${where('statements.json')} body.pools[${p}]: must be a non-empty array of templates`);
+            return;
+          }
+          let poolMin = Infinity;
+          pool.forEach((t, i) => {
+            const max = checkTemplate(t, `${where('statements.json')} body.pools[${p}][${i}]`, { allowHeadline: true });
+            if (max > maxSlots) {
+              warnings.push(`${where('statements.json')} body.pools[${p}][${i}]: uses {${max}} but no statement has ${max} slots`);
+            }
+            poolMin = Math.min(poolMin, max);
+          });
+          // Every story draws from every pool, so each pool needs a template
+          // usable by the statement with the fewest slots.
+          if (Number.isFinite(minSlots) && poolMin > minSlots) {
+            warnings.push(`${where('statements.json')} body.pools[${p}]: no template works for ${minSlots}-slot statements`);
+          }
+        });
+      }
+    }
+  }
+
   const seenPairs = new Set();
   (items.feuds || []).forEach((feud, i) => {
     const label = `${where('items.json')} feuds[${i}]`;

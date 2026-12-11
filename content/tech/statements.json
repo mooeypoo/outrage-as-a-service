@@ -2,29 +2,169 @@
   "statements": [
     {
       "id": "t1",
-      "slots": ["people", "tech"],
-      "template": "{people} realize: It’s time to move on to {tech}."
+      "slots": ["people", "stack"],
+      "heat": 85,
+      "template": "{people} who still use {stack} in 2026 are [[walking red flags]], experts warn."
     },
     {
       "id": "t2",
-      "slots": ["tech", "tech"],
-      "template": "{tech} makes no sense anymore. {tech} is what everyone is using."
+      "slots": ["people", "preference"],
+      "heat": 80,
+      "template": "Study: 94% of {people} would rather [[defend {preference}]] than attend their own wedding."
     },
     {
-      "id": "p1",
-      "slots": ["people", "tech", "preference"],
-      "template": "{people} who use {tech} prefer {preference}."
+      "id": "t3",
+      "slots": ["people", "preference"],
+      "heat": 78,
+      "template": "Nation’s {people} announce plans to be [[insufferable about {preference}]] indefinitely."
     },
     {
-      "id": "p2",
-      "slots": ["tech", "tech"],
-      "template": "If you want to succeed in {tech}, you have to [[stop using {tech}]]."
+      "id": "t4",
+      "slots": ["stack", "stack"],
+      "heat": 88,
+      "template": "‘{stack} is dead,’ announce {stack} users [[for the ninth consecutive year]]."
     },
     {
-      "id": "p3",
-      "slots": ["people", "preference", "preference"],
-      "template": "Actual {people} use {preference} over {preference}."
+      "id": "t5",
+      "slots": ["people", "fad"],
+      "heat": 78,
+      "template": "We asked 100 {people} about {fad}. 97 are [[no longer on speaking terms]]."
+    },
+    {
+      "id": "t6",
+      "slots": ["preference"],
+      "heat": 90,
+      "template": "Opinion: using {preference} is [[a cry for help]], and I’m tired of pretending otherwise."
+    },
+    {
+      "id": "t7",
+      "slots": ["preference", "preference", "people"],
+      "heat": 92,
+      "template": "If you mix {preference} with {preference}, {people} would [[like a word]]. All of them."
+    },
+    {
+      "id": "t8",
+      "slots": ["fad", "people"],
+      "heat": 87,
+      "template": "{fad} will replace {people} by Friday, says consultant whose [[entire salary depends on it]]."
+    },
+    {
+      "id": "t9",
+      "slots": ["people", "stack"],
+      "heat": 75,
+      "template": "{people} rewrite the entire codebase in {stack} over one weekend. [[Nobody asked them to.]]"
+    },
+    {
+      "id": "t10",
+      "slots": ["ritual"],
+      "heat": 83,
+      "template": "{ritual} declared dead for the 14th time this year. Your calendar says [[see you Monday]]."
+    },
+    {
+      "id": "t11",
+      "slots": ["preference", "preference"],
+      "heat": 86,
+      "template": "New study links {preference} to [[success, happiness, and promotions]]. Study authors all use {preference}."
+    },
+    {
+      "id": "t12",
+      "slots": ["people", "fad", "people"],
+      "heat": 74,
+      "template": "{people} demand the company adopt {fad}. {people} demand [[a nap]]."
+    },
+    {
+      "id": "t13",
+      "slots": ["ritual", "fad"],
+      "heat": 84,
+      "template": "Leadership replaces {ritual} with {fad}. [[Morale has never been higher,]] reports leadership."
+    },
+    {
+      "id": "t14",
+      "slots": ["fad", "people", "fad"],
+      "heat": 77,
+      "template": "‘{fad} changed my life,’ report {people} who discovered {fad} [[three days ago]]."
+    },
+    {
+      "id": "t15",
+      "slots": ["fad"],
+      "heat": 82,
+      "template": "Job posting requires ten years of experience in {fad}, which is [[18 months old]]."
+    },
+    {
+      "id": "t16",
+      "slots": ["people", "preference"],
+      "heat": 79,
+      "template": "{people} spend six hours debating {preference}. A follow-up meeting is [[scheduled for next week]]."
+    },
+    {
+      "id": "t17",
+      "slots": ["stack", "stack"],
+      "heat": 91,
+      "template": "{stack} developers and {stack} developers forced to share one office. Day 3: [[negotiations have broken down]]."
+    },
+    {
+      "id": "t18",
+      "slots": ["people", "preference"],
+      "heat": 81,
+      "template": "Report: {people} who prefer {preference} are 40% more likely to [[bring it up unprompted]]."
+    },
+    {
+      "id": "t19",
+      "slots": ["fad", "fad"],
+      "heat": 73,
+      "template": "Pundit who called {fad} ‘a passing trend’ now [[refuses to stop talking about]] {fad}."
+    },
+    {
+      "id": "t20",
+      "slots": ["people", "ritual"],
+      "heat": 72,
+      "template": "{people} quietly skip {ritual}, immediately [[achieve inner peace]]."
+    },
+    {
+      "id": "t21",
+      "slots": ["ritual", "ritual"],
+      "heat": 76,
+      "template": "Company cancels {ritual} to free up time for {ritual}. [[Time remains un-freed.]]"
     }
-  ]
+  ],
+  "body": {
+    "sub": [
+      "{1} and {2} enter year eleven of refusing to let it go.",
+      "Sources confirm this could have been an email. It became {1} versus {2} instead.",
+      "{1} loyalists and {2} loyalists agree the other side started it.",
+      "{1} versus {2}: the meeting nobody scheduled and everybody attended.",
+      "Negotiators for {1} have walked out. Again.",
+      "{1}: the discourse has reentered its escalation phase.",
+      "Somebody mentioned {1} in a public channel. You can guess the rest."
+    ],
+    "pools": [
+      [
+        "{headline} At press time, the situation was somehow still getting worse.",
+        "{headline} Moderators have asked everyone to take a deep breath, a request currently sitting at zero upvotes.",
+        "{headline} The thread has been locked, unlocked, and locked again, and it is not yet lunchtime.",
+        "{headline} Readers are advised that logging off remains technically possible."
+      ],
+      [
+        "“This is exactly what {2} fans want,” said one engineer, speaking anonymously because, quote, “they know what they did.”",
+        "“I have the data to back this up,” said a senior engineer, citing a poll of four people in a private channel. The vote was 3–1. They count it.",
+        "“We’re not angry, we’re disappointed,” said a spokesperson for {1}, who was visibly both.",
+        "“Honestly, this was never about {2},” explained a consultant who has posted about nothing else since 2019.",
+        "“The real issue is nuance,” added a reply guy, before deleting all nuance from the conversation."
+      ],
+      [
+        "A survey conducted minutes ago found 87% of respondents strongly agree, 12% strongly disagree, and 1% would like everyone to please look at the roadmap.",
+        "Analysts estimate the debate has consumed 40,000 engineering hours this quarter alone, narrowly beating last quarter’s record, which was also about {1}.",
+        "The matter has been escalated to leadership, which responded decisively by scheduling a meeting with no agenda.",
+        "Historians say the last fight this fierce was also about {1}, and stress that nobody remembers it correctly.",
+        "An emergency RFC has been filed. Comments were closed nine seconds later, a new world record."
+      ],
+      [
+        "Experts recommend logging off. So far, nobody has.",
+        "At press time, both sides had briefly united to complain about the Wi-Fi.",
+        "A follow-up flame war has been scheduled for Thursday, pending availability.",
+        "This story is developing, whether you like it or not.",
+        "The comments section remains open, against medical advice."
+      ]
+    ]
+  }
 }
-

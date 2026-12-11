@@ -5,7 +5,9 @@ import { rngFromSeed } from './seed';
 export const DEFAULT_HEAT = 45;
 
 // Chance that a freshly randomized story is built around a known feud.
-export const FEUD_CHANCE = 0.5;
+// Kept high on purpose: recognizable fights are where the parody lands,
+// and pure random pairings tend to read either plausible (dull) or incoherent.
+export const FEUD_CHANCE = 0.85;
 
 const LABELS = [
   [95, 'Thermonuclear'],
