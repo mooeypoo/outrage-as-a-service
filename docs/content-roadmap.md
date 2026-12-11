@@ -27,14 +27,13 @@ byline desk names (`authors`). Bylines draw from both; body quote templates can 
 Possible refinements later: persona catchphrases/voice fields, personas appearing in related-story
 bylines, cross-category cameos.
 
-## 3. Option E — Discourse-move decorators
+## 3. Option E — Discourse-move decorators — ✅ done (2026-12-11)
 
-Composable rage-bait framing devices that wrap any headline to multiply variety without multiplying templates:
-
-- Prefixes: "Hot take:", "Unpopular opinion:", "We need to talk about…", "BREAKING:"
-- Suffixes: "…and the reason will shock you", "— a thread 🧵 (1/47)", "(gone wrong)"
-- Sketch: a `decorators` pool with a seeded chance (~25%) of applying one; compatibility tags so decorators don't stack badly with templates that already open with a device ("Opinion:", "Study:").
-- Risk to manage: feels pasted-on if overused — keep the chance low and forbid double-framing.
+Each category's `statements.json` defines `decorators.prefix`/`decorators.suffix` framing devices
+("HOT TAKE:", "Experts hate this.", "A thread. 🧵 (1/47)"). A seeded roll (`DECORATE_CHANCE` = 0.25
+in `src/lib/decorators.js`) wraps the headline; templates that already open with a device or end in
+engagement bait are automatically exempt, so framing never stacks. Suffixes are standalone sentences
+so they read cleanly after any headline.
 
 ## 4. Smaller ideas (unscheduled backlog)
 

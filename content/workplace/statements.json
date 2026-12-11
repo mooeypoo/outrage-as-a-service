@@ -173,5 +173,17 @@
         "Morale remains a key focus area."
       ]
     ]
+  },
+  "decorators": {
+    "prefix": [
+      "MEMO:",
+      "ALL-HANDS ALERT:",
+      "FORWARDED WITHOUT COMMENT:"
+    ],
+    "suffix": [
+      "Please update your OKRs accordingly.",
+      "This meeting could have been this headline.",
+      "HR has been notified."
+    ]
   }
 }

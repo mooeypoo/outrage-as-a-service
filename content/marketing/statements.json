@@ -186,5 +186,18 @@
         "Ring the bell 🔔 to never miss the next meltdown."
       ]
     ]
+  },
+  "decorators": {
+    "prefix": [
+      "🚨 HOT TAKE:",
+      "CONTRARIAN TAKE:",
+      "REAL TALK:"
+    ],
+    "suffix": [
+      "Agree? 👇",
+      "Let that sink in.",
+      "Repost if you’re brave enough.",
+      "Not financial advice."
+    ]
   }
 }

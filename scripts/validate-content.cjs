@@ -145,6 +145,23 @@ for (const { key } of categories) {
     }
   }
 
+  // Decorators (optional): plain framing strings, no placeholders.
+  if (statementsFile.decorators !== undefined) {
+    const dec = statementsFile.decorators;
+    for (const kind of ['prefix', 'suffix']) {
+      if (dec[kind] === undefined) continue;
+      if (!Array.isArray(dec[kind])) {
+        errors.push(`${where('statements.json')} decorators.${kind}: must be an array of strings`);
+        continue;
+      }
+      dec[kind].forEach((t, i) => {
+        const label = `${where('statements.json')} decorators.${kind}[${i}]`;
+        if (typeof t !== 'string' || !t.trim()) errors.push(`${label}: must be a non-empty string`);
+        else if (/\{[^}]*\}/.test(t)) errors.push(`${label}: placeholders are not allowed in decorators`);
+      });
+    }
+  }
+
   const seenPairs = new Set();
   (items.feuds || []).forEach((feud, i) => {
     const label = `${where('items.json')} feuds[${i}]`;

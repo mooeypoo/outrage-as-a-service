@@ -159,5 +159,17 @@
         "The air fryer, somehow, wins again."
       ]
     ]
+  },
+  "decorators": {
+    "prefix": [
+      "TASTE ALERT:",
+      "BREAKING FROM THE KITCHEN:",
+      "GROUP CHAT EXCLUSIVE:"
+    ],
+    "suffix": [
+      "Grandma has been notified.",
+      "The potluck will never recover.",
+      "Chefs hate this."
+    ]
   }
 }

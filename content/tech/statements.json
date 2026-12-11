@@ -231,5 +231,20 @@
         "The comments section remains open, against medical advice."
       ]
     ]
+  },
+  "decorators": {
+    "prefix": [
+      "HOT TAKE:",
+      "EXCLUSIVE:",
+      "LEAKED:",
+      "DEVELOPING:"
+    ],
+    "suffix": [
+      "Experts hate this.",
+      "The reason will shock you.",
+      "More at 11.",
+      "A thread. 🧵 (1/47)",
+      "Sound off in the comments."
+    ]
   }
 }

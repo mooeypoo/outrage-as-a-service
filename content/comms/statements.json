@@ -191,5 +191,17 @@
         "Updates will follow, out of an abundance of caution."
       ]
     ]
+  },
+  "decorators": {
+    "prefix": [
+      "ON THE RECORD:",
+      "EMBARGOED UNTIL 4:59 P.M.:",
+      "STATEMENT:"
+    ],
+    "suffix": [
+      "No further questions.",
+      "This statement is final, pending revisions.",
+      "Attributable to no one."
+    ]
   }
 }

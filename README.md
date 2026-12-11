@@ -193,6 +193,21 @@ A category's `statements.json` may carry an optional `body` section that drives 
 - Body templates may use `{persona}`, rendered as "Name, Title". One persona is chosen per story (seeded), and the byline author is excluded so nobody quotes themselves. Templates using `{persona}` are skipped in categories that define no personas.
 - Personas satirize *archetypes of discourse behavior* with unambiguously fictional names — see the [content guidelines](./docs/content-guidelines.md).
 
+### Headline decorators
+
+`statements.json` may define framing devices that occasionally wrap the headline:
+
+```json
+"decorators": {
+  "prefix": ["HOT TAKE:", "EXCLUSIVE:"],
+  "suffix": ["Experts hate this.", "A thread. 🧵 (1/47)"]
+}
+```
+
+- A seeded roll decorates about a quarter of stories (`DECORATE_CHANCE` in `src/lib/decorators.js`), choosing a prefix or a suffix.
+- Templates that already open with their own device (an early "Word:" or a quotation mark) never get a prefix, and templates ending in engagement bait (emoji) never get a suffix, so devices don't stack.
+- Decorators are plain strings — no placeholders. Suffixes should be standalone sentences so they read cleanly after any headline.
+
 ### Validating content
 
 ```bash

@@ -196,5 +196,17 @@
         "This story will be redesigned next quarter."
       ]
     ]
+  },
+  "decorators": {
+    "prefix": [
+      "CRIT:",
+      "UNPOPULAR OPINION:",
+      "LEAKED FROM THE MOOD BOARD:"
+    ],
+    "suffix": [
+      "The kerning says it all.",
+      "Full case study never coming.",
+      "Feedback is a gift."
+    ]
   }
 }

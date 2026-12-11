@@ -38,6 +38,7 @@ import { relativePublishedLabel } from '../lib/time';
 import { rngFromSeed, storySeed } from '../lib/seed';
 import { computeOutrage, parseRef, pickItemKeys } from '../lib/outrage';
 import { buildBodyParagraphs, buildSubheadline, personaLabel } from '../lib/body';
+import { pickDecoration, applyDecoration, decoratedText } from '../lib/decorators';
 
 const emit = defineEmits(['update-categories']);
 
@@ -46,6 +47,7 @@ const categoryKey = ref('');
 const itemsData = ref({ types: {} });
 const statements = ref([]);
 const bodyData = ref(null);
+const decoratorsData = ref(null);
 const currentStatement = ref(null);
 const currentItemKeys = ref([]);
 const headline = ref('');
@@ -152,6 +154,7 @@ async function initializeFromUrl() {
   itemsData.value = items;
   statements.value = stmts.statements || [];
   bodyData.value = stmts.body || null;
+  decoratorsData.value = stmts.decorators || null;
 
   const st = chooseStatement(raw.s, statements.value);
   currentStatement.value = st;
@@ -169,8 +172,13 @@ function applyContentFromState() {
   const itemKeys = currentItemKeys.value;
 
   const text = renderTemplate(st.template, slots, itemsTypes, itemKeys);
-  headline.value = text;
-  headlineParts.value = renderHeadlineParts(st.template, slots, itemsTypes, itemKeys);
+  // A seeded minority of stories get an extra framing device around the headline.
+  const decoration = pickDecoration(decoratorsData.value, { template: st.template, seed: seed.value });
+  headline.value = decoratedText(text, decoration);
+  headlineParts.value = applyDecoration(
+    renderHeadlineParts(st.template, slots, itemsTypes, itemKeys),
+    decoration
+  );
 
   const displayValues = slots.map((slotType, index) => {
     const typeMap = itemsTypes[slotType] || {};
@@ -207,6 +215,7 @@ async function reloadForCategory(newKey) {
   itemsData.value = items;
   statements.value = stmts.statements || [];
   bodyData.value = stmts.body || null;
+  decoratorsData.value = stmts.decorators || null;
   const st = randomItem(statements.value);
   currentStatement.value = st;
   currentItemKeys.value = resolveItemsForSlots([], st.slots || [], itemsData.value.types || {});
