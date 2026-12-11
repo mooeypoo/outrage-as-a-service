@@ -58,11 +58,10 @@ What makes a good category: instantly recognizable holy wars, genuinely low stak
 body-pool voice, and no demographic fault lines (see [guidelines](./content-guidelines.md)).
 Follow the README's "Adding a new category" checklist plus body pools, personas, and decorators.
 
-- **Product Management** — strongest candidate. Types sketch: `people` (PMs, Founders, "Visionaries",
-  Stakeholders), `artifact` (Roadmaps, OKRs, PRDs, North Star Metrics, Personas), `ritual`
-  (Discovery, A/B Tests, Prioritization Frameworks, Quarterly Planning), `buzz` (MVPs, Feature
-  Factories, "Data-Driven", Product-Led Growth). Feuds: roadmap vs. reality, discovery vs. delivery,
-  RICE vs. gut feeling, "we're data-driven" vs. the HiPPO. Voice: roadmap-review theater.
+- **Product Management** — ✅ added 2026-12-11 as the `product` category: `people`/`artifact`/`ritual`/`buzz`
+  types, 12 feuds (Roadmaps vs. The Pivot, Being Data-Driven vs. The HiPPO, Actual Users vs. User
+  Personas…), 19 statements, roadmap-review-theater body pools, five personas (Roadmap Randy,
+  Mila Stone, Agatha Backlog…), and decorators.
 - **Coffee** — espresso purists vs. pod people, pour-over rituals, oat milk crossover with food.
   Could stay a food sub-theme; standalone only if it earns its own voice.
 - **Music gear / audio** — vinyl vs. streaming, audiophile cable discourse. Low stakes, huge passion.

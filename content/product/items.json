@@ -1,0 +1,91 @@
+{
+  "types": {
+    "people": {
+      "pm": "Product Managers",
+      "spm": "Senior Product Managers",
+      "cpo": "Chief Product Officers",
+      "founders": "Founders",
+      "vision": "Visionaries",
+      "stake": "Stakeholders",
+      "eng": "Engineers",
+      "design": "Designers",
+      "data": "Data Analysts",
+      "sales": "Sales Teams",
+      "cs": "Customer Success",
+      "users": "Actual Users",
+      "agile": "Agile Coaches",
+      "consult": "Product Consultants",
+      "growthpm": "Growth PMs"
+    },
+    "artifact": {
+      "roadmap": "Roadmaps",
+      "okrs": "OKRs",
+      "prd": "PRDs",
+      "northstar": "North Star Metrics",
+      "personas": "User Personas",
+      "backlog": "Backlogs",
+      "tickets": "Jira Tickets",
+      "journey": "Journey Maps",
+      "kpis": "KPI Dashboards",
+      "gantt": "Gantt Charts",
+      "strategy": "Strategy Decks",
+      "feedback": "Feedback Spreadsheets",
+      "surveys": "NPS Surveys",
+      "betas": "Beta Programs"
+    },
+    "ritual": {
+      "discovery": "Discovery",
+      "abtests": "A/B Tests",
+      "rice": "RICE Scoring",
+      "quarterly": "Quarterly Planning",
+      "sprintrev": "Sprint Reviews",
+      "standup": "Standups",
+      "userint": "User Interviews",
+      "roadmapreview": "Roadmap Reviews",
+      "stakemgmt": "Stakeholder Management",
+      "prios": "Prioritization Frameworks",
+      "retros": "Retros",
+      "demos": "Demo Days"
+    },
+    "buzz": {
+      "mvp": "MVPs",
+      "featfact": "Feature Factories",
+      "datadriven": "Being Data-Driven",
+      "plg": "Product-Led Growth",
+      "aifirst": "AI-First Strategy",
+      "pivot": "The Pivot",
+      "synergy": "Cross-Functional Synergy",
+      "delight": "User Delight",
+      "disrupt": "Disruption",
+      "outcomes": "Outcomes Over Outputs",
+      "hippo": "The HiPPO"
+    }
+  },
+  "feuds": [
+    { "pair": ["artifact:roadmap", "buzz:pivot"], "heat": 95 },
+    { "pair": ["buzz:datadriven", "buzz:hippo"], "heat": 94 },
+    { "pair": ["ritual:discovery", "buzz:featfact"], "heat": 90 },
+    { "pair": ["people:sales", "artifact:roadmap"], "heat": 90 },
+    { "pair": ["people:pm", "people:stake"], "heat": 88 },
+    { "pair": ["ritual:rice", "buzz:hippo"], "heat": 86 },
+    { "pair": ["people:users", "artifact:personas"], "heat": 85 },
+    { "pair": ["people:founders", "ritual:userint"], "heat": 84 },
+    { "pair": ["artifact:okrs", "artifact:kpis"], "heat": 82 },
+    { "pair": ["buzz:mvp", "buzz:delight"], "heat": 80 },
+    { "pair": ["people:eng", "artifact:tickets"], "heat": 78 },
+    { "pair": ["buzz:outcomes", "artifact:gantt"], "heat": 76 }
+  ],
+  "personas": [
+    { "name": "Roadmap Randy", "title": "VP of Shifting Priorities" },
+    { "name": "Mila Stone", "title": "Delivery Date Negotiator" },
+    { "name": "Agatha Backlog", "title": "Keeper of Ticket #1" },
+    { "name": "North Starling", "title": "Chief Metrics Officer" },
+    { "name": "Perry Oritization", "title": "Framework Evangelist" }
+  ],
+  "authors": [
+    "The Roadmap Desk",
+    "A Recovering Project Manager",
+    "Minutes From Sprint Planning",
+    "Backlog Item #4,721"
+  ]
+}

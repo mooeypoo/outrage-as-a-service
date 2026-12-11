@@ -1,0 +1,158 @@
+{
+  "statements": [
+    {
+      "id": "p1",
+      "slots": ["people", "artifact"],
+      "heat": 85,
+      "template": "{people} unveil next year’s {artifact}. [[Last year’s, but bolder.]]"
+    },
+    {
+      "id": "p2",
+      "slots": ["artifact", "buzz"],
+      "heat": 92,
+      "template": "Leadership replaces {artifact} with {buzz}, effective immediately. Effective means [[Q3, maybe]]."
+    },
+    {
+      "id": "p3",
+      "slots": ["people", "people"],
+      "heat": 88,
+      "template": "{people} promise {people} ‘it’s on the roadmap.’ The roadmap [[does not exist]]."
+    },
+    {
+      "id": "p4",
+      "slots": ["buzz", "buzz"],
+      "heat": 91,
+      "template": "Company commits to {buzz}. The decision was [[made by {buzz}]]."
+    },
+    {
+      "id": "p5",
+      "slots": ["people", "ritual", "ritual"],
+      "heat": 84,
+      "template": "{people} schedule {ritual} to find out why nothing ships. Turns out: [[{ritual}]]."
+    },
+    {
+      "id": "p6",
+      "slots": ["artifact"],
+      "heat": 86,
+      "template": "{artifact} declared ‘living documents.’ Last updated [[14 months ago]]."
+    },
+    {
+      "id": "p7",
+      "slots": ["people"],
+      "heat": 87,
+      "template": "Someone promises customers a feature live on a call. {people} find out [[from the invoice]]."
+    },
+    {
+      "id": "p8",
+      "slots": ["people", "ritual"],
+      "heat": 83,
+      "template": "{people} run {ritual} for six weeks. Final decision: [[whatever the loudest person said]]."
+    },
+    {
+      "id": "p9",
+      "slots": ["buzz", "people"],
+      "heat": 85,
+      "template": "‘{buzz} changed everything,’ report {people}, shipping [[the same feature]] as last year."
+    },
+    {
+      "id": "p10",
+      "slots": ["people", "artifact", "buzz"],
+      "heat": 82,
+      "template": "{people} spend Q1 aligning {artifact} with {buzz}. Q2 will be spent [[realigning them back]]."
+    },
+    {
+      "id": "p11",
+      "slots": ["artifact", "artifact"],
+      "heat": 84,
+      "template": "{artifact} and {artifact} found to contradict each other. Both remain [[the single source of truth]]."
+    },
+    {
+      "id": "p12",
+      "slots": ["people", "buzz"],
+      "heat": 89,
+      "template": "{people} demand {buzz} by Friday, says memo written by [[someone who just learned it]]."
+    },
+    {
+      "id": "p13",
+      "slots": ["ritual"],
+      "heat": 81,
+      "template": "{ritual} cancelled this quarter to focus on outcomes. Outcomes [[also cancelled]]."
+    },
+    {
+      "id": "p14",
+      "slots": ["people", "people", "artifact"],
+      "heat": 86,
+      "template": "{people} and {people} asked to align on {artifact}. Alignment scheduled for [[the next reorg]]."
+    },
+    {
+      "id": "p15",
+      "slots": ["buzz"],
+      "heat": 83,
+      "template": "Job posting seeks a proven track record in {buzz}, which has [[never shipped anywhere]]."
+    },
+    {
+      "id": "p16",
+      "slots": ["people", "ritual"],
+      "heat": 80,
+      "template": "{people} quietly skip {ritual}; velocity [[mysteriously improves]]."
+    },
+    {
+      "id": "p17",
+      "slots": ["people", "artifact"],
+      "heat": 88,
+      "template": "Customer asks when the feature ships. {people} open {artifact}, then [[close them slowly]]."
+    },
+    {
+      "id": "p18",
+      "slots": ["ritual", "buzz"],
+      "heat": 87,
+      "template": "Team replaces {ritual} with {buzz}. [[Metrics have never looked better,]] reports the team."
+    },
+    {
+      "id": "p19",
+      "slots": ["buzz", "people"],
+      "heat": 79,
+      "template": "{buzz} will fix everything by next quarter, confirm {people} [[entering their fifth next quarter]]."
+    }
+  ],
+  "body": {
+    "sub": [
+      "{1} versus {2}: three quarters, zero decisions.",
+      "Team {1} has requested a pre-meeting to prepare for the alignment meeting.",
+      "Stakeholders are ‘excited but concerned.’",
+      "The deadline has been moved to protect the deadline.",
+      "Somebody put {1} on the agenda. The agenda is now 40 items."
+    ],
+    "pools": [
+      [
+        "{headline} The feature remains two weeks away, as it has been since 2024.",
+        "{headline} A pre-read was circulated. Nobody pre-read it.",
+        "{headline} Alignment was achieved, then immediately lost in a reply-all.",
+        "{headline} The decision has been documented in a tool nobody else can access."
+      ],
+      [
+        "“The data is directionally encouraging,” said a product leader, rotating a chart until it pointed up.",
+        "“Users are at the center of everything we do,” said a team that has not spoken to one since onboarding.",
+        "“This is a prioritization problem,” said {persona}, deprioritizing the question.",
+        "“We’re outcome-focused now,” explained {persona}, presenting a slide with 14 outputs on it.",
+        "“Honestly, the problem was never {2},” said a stakeholder who was, at the time, the problem."
+      ],
+      [
+        "A RICE score was calculated, challenged, recalculated, and finally overruled by a hunch with seniority.",
+        "The roadmap has been marked ‘directional,’ the timeline ‘aspirational,’ and the budget ‘a conversation.’",
+        "An emergency prioritization session has been scheduled. It conflicts with the other emergency prioritization session.",
+        "Three frameworks were consulted. Each recommended a different framework."
+      ],
+      [
+        "The feature ships next sprint. It has always shipped next sprint.",
+        "Stakeholders have been realigned. They did not enjoy it.",
+        "A fast-follow has been promised. Historians are skeptical.",
+        "Everything remains on track, for a new value of track."
+      ]
+    ]
+  },
+  "decorators": {
+    "prefix": ["ROADMAP LEAK:", "ALIGNMENT ALERT:", "FROM THE BACKLOG:"],
+    "suffix": ["Stakeholders have been notified.", "This is on the roadmap.", "Shipping next sprint."]
+  }
+}

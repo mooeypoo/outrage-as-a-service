@@ -1,10 +1,32 @@
 {
   "categories": [
-    { "key": "tech", "label": "Tech" },
-    { "key": "marketing", "label": "Marketing" },
-    { "key": "design", "label": "Design" },
-    { "key": "workplace", "label": "Workplace" },
-    { "key": "food", "label": "Food" },
-    { "key": "comms", "label": "Comms" }
+    {
+      "key": "tech",
+      "label": "Tech"
+    },
+    {
+      "key": "product",
+      "label": "Product"
+    },
+    {
+      "key": "marketing",
+      "label": "Marketing"
+    },
+    {
+      "key": "design",
+      "label": "Design"
+    },
+    {
+      "key": "workplace",
+      "label": "Workplace"
+    },
+    {
+      "key": "food",
+      "label": "Food"
+    },
+    {
+      "key": "comms",
+      "label": "Comms"
+    }
   ]
 }
