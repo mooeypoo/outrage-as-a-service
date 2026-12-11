@@ -74,6 +74,14 @@ Follow the README's "Adding a new category" checklist plus body pools, personas,
 
 ## 6. Smaller ideas (unscheduled backlog)
 
+- **Per-story social unfurls**: GitHub Pages serves one static `index.html`, so link previews are
+  generic. Moving to hosting with edge functions (Cloudflare Pages / Netlify / Vercel) would allow
+  rendering the actual generated headline — and even a per-story OG image with the outrage meter —
+  into the unfurl, since every story is deterministic from its URL params. Keep the parody label in
+  any dynamic og:title (e.g. "… — Outrage as a Service (parody)").
+- **Client-side share card**: a "download share image" button rendering the story (headline, meter,
+  branding) to a PNG the user attaches manually — works on GitHub Pages today.
+
 - ~~**Year reference** hardcoded in t1~~ — ✅ done 2026-12-11: templates may use `{year}`, rendered as
   the current year (`src/lib/renderTemplate.js`).
 - ~~**Related stories** could prefer high-heat feuds~~ — ✅ done 2026-12-11: feud placement is now

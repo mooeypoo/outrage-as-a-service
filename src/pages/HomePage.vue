@@ -175,6 +175,8 @@ function applyContentFromState() {
   // A seeded minority of stories get an extra framing device around the headline.
   const decoration = pickDecoration(decoratorsData.value, { template: st.template, seed: seed.value });
   headline.value = decoratedText(text, decoration);
+  // Crawlers see the static OG tags; humans get the generated headline in the tab.
+  document.title = `${headline.value} — Outrage as a Service`;
   headlineParts.value = applyDecoration(
     renderHeadlineParts(st.template, slots, itemsTypes, itemKeys),
     decoration

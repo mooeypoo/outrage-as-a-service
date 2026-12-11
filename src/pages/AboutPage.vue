@@ -18,7 +18,13 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue';
+
 const repoUrl = 'https://github.com/mooeypoo/outrage-as-a-service';
+
+onMounted(() => {
+  document.title = 'About — Outrage as a Service';
+});
 </script>
 
 <style scoped>

@@ -193,6 +193,14 @@ A category's `statements.json` may carry an optional `body` section that drives 
 - Body templates may use `{persona}`, rendered as "Name, Title". One persona is chosen per story (seeded), and the byline author is excluded so nobody quotes themselves. Templates using `{persona}` are skipped in categories that define no personas.
 - Personas satirize *archetypes of discourse behavior* with unambiguously fictional names — see the [content guidelines](./docs/content-guidelines.md).
 
+### Social previews
+
+Social crawlers don't run JavaScript, so link unfurls use the static tags in `index.html`: a generic, clearly-parody title/description and a branded 1200×630 card (`public/og-image.png`). The *generated* headline still reaches humans via `document.title` and the native share sheet.
+
+- The card is rendered from `scripts/og-card.svg`; regenerate with `npm run og` after editing (fonts are fetched once into `node_modules/.cache/og-fonts`).
+- `og:image` must be an absolute URL — it points at the GitHub Pages address. Update it in `index.html` if the site moves to a custom domain.
+- Per-story unfurls (the generated headline in the preview) would require edge rendering — see the [content roadmap](./docs/content-roadmap.md).
+
 ### Headline decorators
 
 `statements.json` may define framing devices that occasionally wrap the headline:

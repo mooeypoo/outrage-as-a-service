@@ -1,0 +1,36 @@
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#e3120b"/>
+
+  <!-- masthead -->
+  <text x="64" y="172" font-family="Anton" font-size="132" fill="#ffffff" letter-spacing="2">OUTRAGE</text>
+  <text x="64" y="308" font-family="Anton" font-size="132" letter-spacing="2"><tspan fill="#ffe600">AS A</tspan><tspan fill="#ffffff" dx="26">SERVICE</tspan></text>
+
+  <!-- highlight bar -->
+  <g transform="rotate(-1.5 64 410)">
+    <rect x="74" y="382" width="800" height="78" fill="#000000" opacity="0.3"/>
+    <rect x="64" y="372" width="800" height="78" fill="#ffe600"/>
+    <text x="92" y="428" font-family="Anton" font-size="40" fill="#111111">EVERYTHING IS A SCANDAL. ESPECIALLY THIS.</text>
+  </g>
+
+  <!-- tagline -->
+  <text x="64" y="564" font-family="Libre Caslon Text" font-style="italic" font-size="30" fill="#ffffff" opacity="0.95">Fresh, locally-sourced outrage, generated just for you.</text>
+
+  <!-- rage burst (favicon art, enlarged) -->
+  <g transform="translate(900 30) scale(4.6)">
+    <g transform="rotate(8 32 32)">
+      <polygon points="32.0,5.0 36.1,16.5 45.5,8.6 43.3,20.7 55.4,18.5 47.5,27.9 59.0,32.0 47.5,36.1 55.4,45.5 43.3,43.3 45.5,55.4 36.1,47.5 32.0,59.0 27.9,47.5 18.5,55.4 20.7,43.3 8.6,45.5 16.5,36.1 5.0,32.0 16.5,27.9 8.6,18.5 20.7,20.7 18.5,8.6 27.9,16.5" fill="#ffe600"/>
+      <g transform="rotate(-8 32 32)">
+        <rect x="24" y="20" width="6.5" height="17" rx="3.25" fill="#111111"/>
+        <circle cx="27.25" cy="44" r="3.6" fill="#111111"/>
+        <rect x="34" y="20" width="6.5" height="17" rx="3.25" fill="#111111"/>
+        <circle cx="37.25" cy="44" r="3.6" fill="#111111"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- parody stamp -->
+  <g transform="rotate(-8 1030 560)">
+    <rect x="890" y="520" width="290" height="78" fill="#000000" opacity="0.18" stroke="#ffffff" stroke-width="6"/>
+    <text x="916" y="576" font-family="Anton" font-size="44" fill="#ffffff" letter-spacing="3">100% PARODY</text>
+  </g>
+</svg>
