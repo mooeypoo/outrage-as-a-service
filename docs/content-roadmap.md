@@ -17,13 +17,15 @@ All six categories now have joke-carrying templates, per-statement `heat`, and `
 Authoring gotcha discovered while porting: subheadline/body tokens receive *any* slot value,
 including people-groups — phrase around it ("Team {1}…" rather than "{1} loyalists…").
 
-## 2. Option D — Recurring fake personas
+## 2. Option D — Recurring fake personas — ✅ done (2026-12-11)
 
-A small cast of named, obviously fictional characters per category, used in bylines, quotes, and related stories. Recurring characters make the parody legible and give the site a voice.
+Each category's `items.json` now defines five named fictional personas (name + title) and a set of
+byline desk names (`authors`). Bylines draw from both; body quote templates can use `{persona}`
+(seeded per story, byline author excluded so nobody quotes themselves). Engine support lives in
+`src/lib/body.js` (`personaLabel`, `{persona}` token) and `HomePage.vue` (`authorPool`, `quotePersonas`).
 
-- Sketch: a `personas` section in `items.json` (or a shared `content/personas.json`) with name + title + voice, e.g. "Brayden Hustle, Chief Vibes Officer", "a thought leader who asked to remain verified".
-- Body quote templates gain a `{persona}` token; the byline pool in `HomePage.vue` (`AUTHORS`) moves into content.
-- Guardrail: personas satirize *archetypes of discourse behavior*, never real people; keep names unambiguously fictional.
+Possible refinements later: persona catchphrases/voice fields, personas appearing in related-story
+bylines, cross-category cameos.
 
 ## 3. Option E — Discourse-move decorators
 

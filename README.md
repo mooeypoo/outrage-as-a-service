@@ -178,6 +178,21 @@ A category's `statements.json` may carry an optional `body` section that drives 
 - Paragraph templates may use `{headline}` and `{1}`–`{9}` (the story's filled-in slot values, in order). Templates needing more values than the story has are skipped, so make sure each pool keeps at least one template that works for your smallest statement.
 - Don't write `the {n}` — item names may carry their own article ("The Monolith").
 
+### Personas and bylines
+
+`items.json` may define recurring fictional characters and byline desk names:
+
+```json
+"personas": [
+  { "name": "Brayden Hustle", "title": "Chief Vibes Officer" }
+],
+"authors": ["The Growth Desk", "A Verified Account"]
+```
+
+- The byline is drawn (seeded) from `authors` plus all personas. Categories without either fall back to a built-in generic list.
+- Body templates may use `{persona}`, rendered as "Name, Title". One persona is chosen per story (seeded), and the byline author is excluded so nobody quotes themselves. Templates using `{persona}` are skipped in categories that define no personas.
+- Personas satirize *archetypes of discourse behavior* with unambiguously fictional names — see the [content guidelines](./docs/content-guidelines.md).
+
 ### Validating content
 
 ```bash

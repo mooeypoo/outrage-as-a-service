@@ -6,27 +6,38 @@
 //                 kicker, ...). One paragraph is drawn from each pool, seeded,
 //                 so a shared link always renders the same article.
 //
-// Paragraph templates may use {headline} and {1}..{9} (the story's filled-in
-// slot values, in order). Templates that need more values than the story has
-// are skipped for that story.
+// Paragraph templates may use {headline}, {1}..{9} (the story's filled-in
+// slot values, in order) and {persona} (a recurring fictional character from
+// items.json, rendered as "Name, Title"; one persona per story). Templates
+// that need more values than the story has — or a persona when the category
+// defines none — are skipped for that story.
 
 import { randomItem } from './random';
 import { rngFromSeed } from './seed';
 
-const TOKEN = /\{(headline|[1-9])\}/g;
+const TOKEN = /\{(headline|persona|[1-9])\}/g;
 
 function maxValueIndex(template) {
   let max = 0;
   String(template).replace(TOKEN, (_, token) => {
-    if (token !== 'headline') max = Math.max(max, Number(token));
+    if (token !== 'headline' && token !== 'persona') max = Math.max(max, Number(token));
     return _;
   });
   return max;
 }
 
-function renderBodyTemplate(template, headline, values) {
+function needsPersona(template) {
+  return /\{persona\}/.test(String(template));
+}
+
+export function personaLabel(persona) {
+  return persona ? `${persona.name}, ${persona.title}` : '';
+}
+
+function renderBodyTemplate(template, headline, values, persona = '') {
   return String(template).replace(TOKEN, (match, token) => {
     if (token === 'headline') return headline;
+    if (token === 'persona') return persona || match;
     return values[Number(token) - 1] ?? match;
   });
 }
@@ -41,16 +52,21 @@ function genericParagraphs(headline, values) {
   ];
 }
 
-export function buildBodyParagraphs(body, { headline, values = [], seed = '' } = {}) {
+export function buildBodyParagraphs(body, { headline, values = [], seed = '', personas = [] } = {}) {
   const pools = body?.pools;
   if (!Array.isArray(pools) || !pools.length) return genericParagraphs(headline, values);
 
+  const persona = personas.length
+    ? personaLabel(randomItem(personas, rngFromSeed(`persona|${seed}`)))
+    : '';
   const rng = rngFromSeed(`body|${seed}`);
   return pools
     .map((pool) => {
-      const usable = (pool || []).filter((t) => maxValueIndex(t) <= values.length);
+      const usable = (pool || []).filter(
+        (t) => maxValueIndex(t) <= values.length && (persona || !needsPersona(t))
+      );
       const pick = randomItem(usable, rng);
-      return pick ? renderBodyTemplate(pick, headline, values) : null;
+      return pick ? renderBodyTemplate(pick, headline, values, persona) : null;
     })
     .filter(Boolean);
 }

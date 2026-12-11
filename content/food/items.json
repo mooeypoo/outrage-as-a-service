@@ -126,5 +126,32 @@
       ],
       "heat": 70
     }
+  ],
+  "personas": [
+    {
+      "name": "Basil Thyme",
+      "title": "Flavor Correspondent"
+    },
+    {
+      "name": "Marinara Delgrande",
+      "title": "Sauce Purist"
+    },
+    {
+      "name": "Chip Crispin",
+      "title": "Snack Industry Insider"
+    },
+    {
+      "name": "Aunt Rhoda",
+      "title": "Group Chat Enforcer"
+    },
+    {
+      "name": "Umami Jones",
+      "title": "Taste Thought Leader"
+    }
+  ],
+  "authors": [
+    "The Potluck Desk",
+    "The Group Chat",
+    "An Anonymous Line Cook"
   ]
 }

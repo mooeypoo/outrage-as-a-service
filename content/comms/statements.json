@@ -174,7 +174,9 @@
         "“We take full responsibility,” said the company, in the passive voice, taking no further questions.",
         "“This does not reflect who we are,” said a spokesperson, declining to specify who they are.",
         "“The timing is coincidental,” said the comms team, of the announcement timed to the minute.",
-        "“We’ve learned a lot,” said leadership, not listing a single thing."
+        "“We’ve learned a lot,” said leadership, not listing a single thing.",
+        "“The statement speaks for itself,” said {persona}, speaking for the statement.",
+        "“We consider this matter closed,” said {persona}, opening it considerably."
       ],
       [
         "An FAQ has been published. It answers six questions nobody asked and none of the ones everybody did.",

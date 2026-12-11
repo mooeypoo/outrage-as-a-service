@@ -132,5 +132,32 @@
       ],
       "heat": 70
     }
+  ],
+  "personas": [
+    {
+      "name": "Sue Pervisor",
+      "title": "Alignment Enthusiast"
+    },
+    {
+      "name": "Cal Endar",
+      "title": "Serial Meeting Scheduler"
+    },
+    {
+      "name": "Patricia Pivot",
+      "title": "Change Management Consultant"
+    },
+    {
+      "name": "Barry Benchmark",
+      "title": "KPI Whisperer"
+    },
+    {
+      "name": "Donna Deliverables",
+      "title": "Head of Synergy"
+    }
+  ],
+  "authors": [
+    "The All-Hands Desk",
+    "An Anonymous Middle Manager",
+    "Minutes From the Meeting"
   ]
 }

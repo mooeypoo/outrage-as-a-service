@@ -63,9 +63,26 @@ for (const { key } of categories) {
     }
   }
 
-  // Body pools (optional): templates may reference {headline} and {1}..{9}.
+  // Personas and authors (optional): bylines and {persona} quote characters.
+  if (items.personas !== undefined) {
+    if (!Array.isArray(items.personas)) errors.push(`${where('items.json')} personas: must be an array`);
+    else items.personas.forEach((p, i) => {
+      if (!p || typeof p.name !== 'string' || !p.name.trim() || typeof p.title !== 'string' || !p.title.trim()) {
+        errors.push(`${where('items.json')} personas[${i}]: needs non-empty "name" and "title" strings`);
+      }
+    });
+  }
+  if (items.authors !== undefined) {
+    if (!Array.isArray(items.authors) || items.authors.some((a) => typeof a !== 'string' || !a.trim())) {
+      errors.push(`${where('items.json')} authors: must be an array of non-empty strings`);
+    }
+  }
+
+  // Body pools (optional): templates may reference {headline}, {persona} and {1}..{9}.
   if (statementsFile.body !== undefined) {
     const body = statementsFile.body;
+    const hasPersonas = Array.isArray(items.personas) && items.personas.length > 0;
+    let usesPersona = false;
     const maxSlots = Math.max(0, ...(statementsFile.statements || []).map((st) => (st.slots || []).length));
     const minSlots = Math.min(Infinity, ...(statementsFile.statements || []).map((st) => (st.slots || []).length));
     const checkTemplate = (template, label, { allowHeadline }) => {
@@ -78,10 +95,12 @@ for (const { key } of categories) {
         const token = m[1];
         if (token === 'headline') {
           if (!allowHeadline) errors.push(`${label}: {headline} is not allowed here`);
+        } else if (token === 'persona') {
+          usesPersona = true;
         } else if (/^[1-9]$/.test(token)) {
           max = Math.max(max, Number(token));
         } else {
-          errors.push(`${label}: unknown placeholder {${token}} (use {headline} or {1}-{9})`);
+          errors.push(`${label}: unknown placeholder {${token}} (use {headline}, {persona} or {1}-{9})`);
         }
       }
       return max;
@@ -119,6 +138,10 @@ for (const { key } of categories) {
           }
         });
       }
+    }
+
+    if (usesPersona && !hasPersonas) {
+      warnings.push(`${where('statements.json')}: body templates use {persona} but items.json defines no personas, so they never appear`);
     }
   }
 

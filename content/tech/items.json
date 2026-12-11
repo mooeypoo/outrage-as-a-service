@@ -106,23 +106,159 @@
     }
   },
   "feuds": [
-    { "pair": ["preference:tbs", "preference:sps"], "heat": 98 },
-    { "pair": ["stack:vim", "stack:emacs"], "heat": 97 },
-    { "pair": ["fad:vibe", "ritual:cr"], "heat": 94 },
-    { "pair": ["preference:dark", "preference:light"], "heat": 93 },
-    { "pair": ["stack:react", "stack:vue"], "heat": 90 },
-    { "pair": ["preference:rebase", "preference:merge"], "heat": 88 },
-    { "pair": ["fad:micro", "fad:monolith"], "heat": 86 },
-    { "pair": ["stack:ts", "stack:js"], "heat": 84 },
-    { "pair": ["people:sec", "fad:ai"], "heat": 82 },
-    { "pair": ["fad:agents", "people:jrdev"], "heat": 81 },
-    { "pair": ["stack:php", "stack:js"], "heat": 80 },
-    { "pair": ["preference:camel", "preference:snake"], "heat": 78 },
-    { "pair": ["preference:yaml", "preference:json"], "heat": 76 },
-    { "pair": ["preference:mono", "preference:poly"], "heat": 74 },
-    { "pair": ["preference:semi", "preference:nosemi"], "heat": 72 },
-    { "pair": ["preference:squash", "preference:merge"], "heat": 70 },
-    { "pair": ["stack:postgres", "stack:mongo"], "heat": 68 },
-    { "pair": ["stack:docker", "stack:k8s"], "heat": 65 }
+    {
+      "pair": [
+        "preference:tbs",
+        "preference:sps"
+      ],
+      "heat": 98
+    },
+    {
+      "pair": [
+        "stack:vim",
+        "stack:emacs"
+      ],
+      "heat": 97
+    },
+    {
+      "pair": [
+        "fad:vibe",
+        "ritual:cr"
+      ],
+      "heat": 94
+    },
+    {
+      "pair": [
+        "preference:dark",
+        "preference:light"
+      ],
+      "heat": 93
+    },
+    {
+      "pair": [
+        "stack:react",
+        "stack:vue"
+      ],
+      "heat": 90
+    },
+    {
+      "pair": [
+        "preference:rebase",
+        "preference:merge"
+      ],
+      "heat": 88
+    },
+    {
+      "pair": [
+        "fad:micro",
+        "fad:monolith"
+      ],
+      "heat": 86
+    },
+    {
+      "pair": [
+        "stack:ts",
+        "stack:js"
+      ],
+      "heat": 84
+    },
+    {
+      "pair": [
+        "people:sec",
+        "fad:ai"
+      ],
+      "heat": 82
+    },
+    {
+      "pair": [
+        "fad:agents",
+        "people:jrdev"
+      ],
+      "heat": 81
+    },
+    {
+      "pair": [
+        "stack:php",
+        "stack:js"
+      ],
+      "heat": 80
+    },
+    {
+      "pair": [
+        "preference:camel",
+        "preference:snake"
+      ],
+      "heat": 78
+    },
+    {
+      "pair": [
+        "preference:yaml",
+        "preference:json"
+      ],
+      "heat": 76
+    },
+    {
+      "pair": [
+        "preference:mono",
+        "preference:poly"
+      ],
+      "heat": 74
+    },
+    {
+      "pair": [
+        "preference:semi",
+        "preference:nosemi"
+      ],
+      "heat": 72
+    },
+    {
+      "pair": [
+        "preference:squash",
+        "preference:merge"
+      ],
+      "heat": 70
+    },
+    {
+      "pair": [
+        "stack:postgres",
+        "stack:mongo"
+      ],
+      "heat": 68
+    },
+    {
+      "pair": [
+        "stack:docker",
+        "stack:k8s"
+      ],
+      "heat": 65
+    }
+  ],
+  "personas": [
+    {
+      "name": "Blayze Kernel",
+      "title": "10x Thought Leader"
+    },
+    {
+      "name": "Ava Stacktrace",
+      "title": "Senior Opinion Engineer"
+    },
+    {
+      "name": "Greg Legacy",
+      "title": "Maintainer of the Old Ways"
+    },
+    {
+      "name": "Dr. Lin Terminal",
+      "title": "Professor of Applied Hot Takes"
+    },
+    {
+      "name": "Pax Rollback",
+      "title": "Incident Retrospective Influencer"
+    }
+  ],
+  "authors": [
+    "Staff Algorithm",
+    "The Comments Section",
+    "Our Correspondent for Hot Takes",
+    "Anonymous Engineer"
   ]
 }

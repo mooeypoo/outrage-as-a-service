@@ -102,14 +102,95 @@
     }
   },
   "feuds": [
-    { "pair": ["people:copy", "tactic:aicopy"], "heat": 95 },
-    { "pair": ["metric:vanity", "metric:revenue"], "heat": 90 },
-    { "pair": ["people:gurus", "tactic:broetry"], "heat": 85 },
-    { "pair": ["metric:vibes", "metric:roas"], "heat": 85 },
-    { "pair": ["channel:seo", "channel:paid"], "heat": 80 },
-    { "pair": ["metric:impressions", "metric:pipeline"], "heat": 80 },
-    { "pair": ["channel:li", "channel:tiktok"], "heat": 75 },
-    { "pair": ["metric:followers", "metric:ltv"], "heat": 75 },
-    { "pair": ["channel:email", "channel:sms"], "heat": 70 }
+    {
+      "pair": [
+        "people:copy",
+        "tactic:aicopy"
+      ],
+      "heat": 95
+    },
+    {
+      "pair": [
+        "metric:vanity",
+        "metric:revenue"
+      ],
+      "heat": 90
+    },
+    {
+      "pair": [
+        "people:gurus",
+        "tactic:broetry"
+      ],
+      "heat": 85
+    },
+    {
+      "pair": [
+        "metric:vibes",
+        "metric:roas"
+      ],
+      "heat": 85
+    },
+    {
+      "pair": [
+        "channel:seo",
+        "channel:paid"
+      ],
+      "heat": 80
+    },
+    {
+      "pair": [
+        "metric:impressions",
+        "metric:pipeline"
+      ],
+      "heat": 80
+    },
+    {
+      "pair": [
+        "channel:li",
+        "channel:tiktok"
+      ],
+      "heat": 75
+    },
+    {
+      "pair": [
+        "metric:followers",
+        "metric:ltv"
+      ],
+      "heat": 75
+    },
+    {
+      "pair": [
+        "channel:email",
+        "channel:sms"
+      ],
+      "heat": 70
+    }
+  ],
+  "personas": [
+    {
+      "name": "Brayden Hustle",
+      "title": "Chief Vibes Officer"
+    },
+    {
+      "name": "Chase Funnelton",
+      "title": "Growth Evangelist"
+    },
+    {
+      "name": "Saskia Brandwave",
+      "title": "Authenticity Consultant"
+    },
+    {
+      "name": "Dash Metricson",
+      "title": "VP of Vanity Metrics"
+    },
+    {
+      "name": "Lexi Carousel",
+      "title": "Personal Brand Architect"
+    }
+  ],
+  "authors": [
+    "The Growth Desk",
+    "A Verified Account",
+    "The Algorithm (allegedly)"
   ]
 }

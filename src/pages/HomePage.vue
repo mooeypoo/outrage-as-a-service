@@ -37,7 +37,7 @@ import { renderTemplate, renderHeadlineParts } from '../lib/renderTemplate';
 import { relativePublishedLabel } from '../lib/time';
 import { rngFromSeed, storySeed } from '../lib/seed';
 import { computeOutrage, parseRef, pickItemKeys } from '../lib/outrage';
-import { buildBodyParagraphs, buildSubheadline } from '../lib/body';
+import { buildBodyParagraphs, buildSubheadline, personaLabel } from '../lib/body';
 
 const emit = defineEmits(['update-categories']);
 
@@ -64,6 +64,7 @@ const seed = computed(() =>
   storySeed(categoryKey.value, currentStatement.value?.id, currentItemKeys.value)
 );
 
+// Fallback bylines for categories whose items.json has no authors/personas.
 const AUTHORS = [
   'Staff Algorithm',
   'Opinion Desk',
@@ -73,7 +74,21 @@ const AUTHORS = [
   'The Comments Section'
 ];
 
-const author = computed(() => randomItem(AUTHORS, rngFromSeed(`author|${seed.value}`)));
+// Bylines come from content: generic desk names plus recurring personas.
+const authorPool = computed(() => {
+  const generic = itemsData.value.authors?.length ? itemsData.value.authors : AUTHORS;
+  const personas = (itemsData.value.personas || []).map(personaLabel);
+  return [...generic, ...personas];
+});
+
+const author = computed(() => randomItem(authorPool.value, rngFromSeed(`author|${seed.value}`)));
+
+// Personas available for body quotes: everyone except today's byline.
+const quotePersonas = computed(() => {
+  const all = itemsData.value.personas || [];
+  const rest = all.filter((p) => personaLabel(p) !== author.value);
+  return rest.length ? rest : all;
+});
 
 const publishedLabel = computed(() => relativePublishedLabel(rngFromSeed(`time|${seed.value}`)));
 
@@ -175,7 +190,8 @@ function applyContentFromState() {
   paragraphs.value = buildBodyParagraphs(bodyData.value, {
     headline: text,
     values: displayValues,
-    seed: seed.value
+    seed: seed.value,
+    personas: quotePersonas.value
   });
 
   canonicalUrl.value = writeCanonicalParams(categoryKey.value, st.id, itemKeys);
