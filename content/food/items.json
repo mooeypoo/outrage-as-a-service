@@ -38,7 +38,11 @@
       "pumpkin": "Pumpkin Spice",
       "olives": "Olives",
       "cheese": "Cheese",
-      "candycorn": "Candy Corn"
+      "candycorn": "Candy Corn",
+      "pancakes": "Pancakes",
+      "waffles": "Waffles",
+      "decaf": "Decaf Coffee",
+      "glutenfree": "Gluten-Free Everything"
     },
     "method": {
       "airfryer": "an Air Fryer",
@@ -86,6 +90,13 @@
     },
     {
       "pair": [
+        "food:pancakes",
+        "food:waffles"
+      ],
+      "heat": 85
+    },
+    {
+      "pair": [
         "food:oatmilk",
         "food:almondmilk"
       ],
@@ -121,8 +132,22 @@
     },
     {
       "pair": [
+        "people:baristas",
+        "food:decaf"
+      ],
+      "heat": 74
+    },
+    {
+      "pair": [
         "food:ketchup",
         "food:mayo"
+      ],
+      "heat": 70
+    },
+    {
+      "pair": [
+        "people:gymbros",
+        "food:glutenfree"
       ],
       "heat": 70
     }

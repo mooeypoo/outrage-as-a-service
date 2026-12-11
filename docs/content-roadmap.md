@@ -45,12 +45,14 @@ A dedicated editorial pass per category, one at a time:
   (Papyrus, Cookie Banners, Infinite Scroll…), feuds 10 → 14 (Comic Sans vs. Papyrus, Infinite Scroll
   vs. Pagination, Clients vs. Canva), statements re-slotted and number-agreement audited, +2 new
   templates (d18, d19).
-- **workplace**: add current-era practices (AI meeting note-takers, async-first, meeting-free
-  Fridays, "we're a startup at heart"); more perk feuds.
-- **food**: more methods and dishes; breakfast wars. Audit number agreement ("Hot Dogs is overrated")
-  like the design pass did. Guardrail note: stay on the dish, not the region — regional/national
-  food-identity fights drift toward identity, which we don't touch.
-- **marketing / comms**: item pools are already deep; add statements and grow feud lists.
+- **workplace**: ✅ done 2026-12-11 — current-era practices (AI Meeting Note-Takers, Async-First
+  Communication, Meeting-Free Fridays), new perks and feuds (Async vs. Standups, Mandatory Fun
+  Retreats vs. Unlimited PTO), number-agreement audit (w2/w3/w7), +2 statements (w16, w17).
+- **food**: ✅ done 2026-12-11 — breakfast wars (Pancakes vs. Waffles, Decaf vs. Baristas,
+  Gluten-Free Everything), number-agreement audit (f1/f2/f3/f9/f12). Guardrail held: jokes stay on
+  the dish, never regional/national identity.
+- **marketing / comms**: ✅ first pass 2026-12-11 — +2 statements each (m17/m18, c17/c18). Item pools
+  were already deep; grow feud lists opportunistically.
 - **all categories**: grow body pools over time (4 templates per pool today) so frequent visitors
   don't see repeated paragraphs; add more personas and quote templates as voices develop.
 
@@ -72,8 +74,13 @@ Follow the README's "Adding a new category" checklist plus body pools, personas,
 
 ## 6. Smaller ideas (unscheduled backlog)
 
+- ~~**Year reference** hardcoded in t1~~ — ✅ done 2026-12-11: templates may use `{year}`, rendered as
+  the current year (`src/lib/renderTemplate.js`).
+- ~~**Related stories** could prefer high-heat feuds~~ — ✅ done 2026-12-11: feud placement is now
+  heat-weighted everywhere (`pickItemKeys` in `src/lib/outrage.js`).
 - **Stakes tags** (`stakes: trivial|serious` on items, `drama` on templates) to *guarantee* stakes inversion in the picker, if authoring discipline turns out not to be enough.
 - **Anti-pairing guards** for combos that read sincere rather than parodic, if any slip through at FEUD_CHANCE 0.85.
-- **Related stories** could prefer high-heat feuds instead of uniform random.
-- **Year reference** in t1 ("in 2026") is hardcoded; consider deriving from the current year.
 - **Outrage meter labels** could be themed per category.
+- **Persona refinements**: catchphrases/voice fields, cross-category cameos.
+- **Idiom number-agreement**: "X is the new Y"-style idioms read slightly off with plural items
+  ("Podcasts is the new SEO") — tolerated as tabloid-ese for now.

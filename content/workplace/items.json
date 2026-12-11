@@ -37,7 +37,10 @@
       "meetings": "Meetings That Could Have Been Emails",
       "quiet": "Quiet Quitting",
       "hustle": "Hustle Culture",
-      "casual": "Casual Fridays"
+      "casual": "Casual Fridays",
+      "ainotes": "AI Meeting Note-Takers",
+      "async": "Async-First Communication",
+      "nomeet": "Meeting-Free Fridays"
     },
     "perk": {
       "kombucha": "Kombucha on Tap",
@@ -51,7 +54,9 @@
       "yoga": "Lunchtime Yoga",
       "dogs": "Office Dogs",
       "badges": "Gamified Achievement Badges",
-      "gratitude": "Mandatory Gratitude Channels"
+      "gratitude": "Mandatory Gratitude Channels",
+      "stipend": "Wellness Stipends",
+      "retreat": "Mandatory Fun Retreats"
     }
   },
   "feuds": [
@@ -106,6 +111,13 @@
     },
     {
       "pair": [
+        "practice:async",
+        "practice:standups"
+      ],
+      "heat": 82
+    },
+    {
+      "pair": [
         "perk:pizza",
         "practice:rto"
       ],
@@ -120,8 +132,22 @@
     },
     {
       "pair": [
+        "practice:nomeet",
+        "practice:meetings"
+      ],
+      "heat": 78
+    },
+    {
+      "pair": [
         "practice:rto",
         "practice:hybrid"
+      ],
+      "heat": 75
+    },
+    {
+      "pair": [
+        "perk:retreat",
+        "practice:pto"
       ],
       "heat": 75
     },

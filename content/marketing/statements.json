@@ -148,6 +148,24 @@
       ],
       "template": "{channel} should be illegal. {channel} should be [[mandatory]]. {people}, pick a side before it’s too late.",
       "heat": 88
+    },
+    {
+      "id": "m17",
+      "slots": [
+        "tactic",
+        "metric"
+      ],
+      "heat": 84,
+      "template": "I replaced sleep with {tactic}. My doctor calls {metric} “[[not a vital sign]].” We’ll see."
+    },
+    {
+      "id": "m18",
+      "slots": [
+        "people",
+        "channel"
+      ],
+      "heat": 86,
+      "template": "A $999 course teaches {people} to dominate {channel} in 30 days. Day 31: [[the refund policy]]."
     }
   ],
   "body": {

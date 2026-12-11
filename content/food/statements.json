@@ -7,7 +7,7 @@
         "food"
       ],
       "heat": 80,
-      "template": "{people} are done pretending {food} is acceptable."
+      "template": "{people} are done pretending to enjoy {food}."
     },
     {
       "id": "f2",
@@ -16,7 +16,7 @@
         "food"
       ],
       "heat": 76,
-      "template": "{food} is overrated. {food} is the real comfort food."
+      "template": "Overrated: {food}. The real comfort food: {food}."
     },
     {
       "id": "f3",
@@ -25,7 +25,7 @@
         "people"
       ],
       "heat": 85,
-      "template": "Is {food} technically a sandwich? {people} are [[at war]]."
+      "template": "Are we calling {food} a sandwich now? {people} are [[at war]]."
     },
     {
       "id": "f4",
@@ -84,7 +84,7 @@
         "people"
       ],
       "heat": 86,
-      "template": "Michelin announces {food} is now fine dining. {people} [[demand a recount]]."
+      "template": "Michelin declares {food} fine dining. {people} [[demand a recount]]."
     },
     {
       "id": "f10",
@@ -111,7 +111,7 @@
         "people"
       ],
       "heat": 83,
-      "template": "{people} ban {food} from the family cookout. {people} arrive with it [[anyway]]."
+      "template": "{people} ban {food} from the family cookout. {people} show up with more [[anyway]]."
     },
     {
       "id": "f13",

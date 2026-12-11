@@ -17,7 +17,7 @@
         "practice"
       ],
       "heat": 82,
-      "template": "Experts warn {practice} is destroying productivity. {practice} is the only answer."
+      "template": "Experts blame {practice} for destroying productivity. The only answer, experts add: {practice}."
     },
     {
       "id": "w3",
@@ -27,7 +27,7 @@
         "practice"
       ],
       "heat": 78,
-      "template": "{people} say {perk} doesn’t make up for {practice}."
+      "template": "{people} confirm {perk} will not, in fact, make up for {practice}."
     },
     {
       "id": "w4",
@@ -64,7 +64,7 @@
         "people"
       ],
       "heat": 84,
-      "template": "{practice} is dead. {people} just [[haven’t been told yet]]."
+      "template": "{practice}: dead, declares keynote. {people} just [[haven’t been told yet]]."
     },
     {
       "id": "w8",
@@ -135,6 +135,23 @@
       ],
       "heat": 84,
       "template": "{people} return from an offsite ‘energized’ and armed with {practice}. {people} [[begin updating résumés]]."
+    },
+    {
+      "id": "w16",
+      "slots": [
+        "people",
+        "practice"
+      ],
+      "heat": 82,
+      "template": "{people} pilot {practice} for one glorious week. The old calendar [[reinstates itself]]."
+    },
+    {
+      "id": "w17",
+      "slots": [
+        "practice"
+      ],
+      "heat": 85,
+      "template": "CEO reads one article about {practice}. All-hands [[scheduled for 7 a.m.]]"
     }
   ],
   "body": {

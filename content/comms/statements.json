@@ -153,6 +153,24 @@
       ],
       "template": "Comms is easy: just say {phrase} until everyone involved retires, says {people}, [[minutes before {incident}]].",
       "heat": 87
+    },
+    {
+      "id": "c17",
+      "slots": [
+        "people",
+        "phrase",
+        "incident"
+      ],
+      "heat": 86,
+      "template": "{people} deploy {phrase} within minutes of {incident}. A record, [[says the plaque]]."
+    },
+    {
+      "id": "c18",
+      "slots": [
+        "format"
+      ],
+      "heat": 84,
+      "template": "New crisis playbook revealed: {format}, stapled to [[a fire extinguisher]]."
     }
   ],
   "body": {
