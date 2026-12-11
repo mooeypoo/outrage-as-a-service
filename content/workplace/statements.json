@@ -3,42 +3,127 @@
     {
       "id": "w1",
       "slots": ["people", "practice", "people"],
+      "heat": 85,
       "template": "{people} demand {practice}. {people} demand [[the exact opposite]]."
     },
     {
       "id": "w2",
       "slots": ["practice", "practice"],
+      "heat": 82,
       "template": "Experts warn {practice} is destroying productivity. {practice} is the only answer."
     },
     {
       "id": "w3",
       "slots": ["people", "perk", "practice"],
+      "heat": 78,
       "template": "{people} say {perk} doesn’t make up for {practice}."
     },
     {
       "id": "w4",
       "slots": ["perk", "people"],
+      "heat": 86,
       "template": "Company replaces raises with {perk}; {people} are thrilled, [[says company]]."
     },
     {
       "id": "w5",
       "slots": ["people", "practice"],
+      "heat": 80,
       "template": "{people} are [[secretly sabotaging]] {practice}, report claims."
     },
     {
       "id": "w6",
       "slots": ["people", "practice", "practice"],
+      "heat": 83,
       "template": "Study: {people} who embrace {practice} are [[40% more likely]] to talk about {practice}."
     },
     {
       "id": "w7",
       "slots": ["practice", "people"],
+      "heat": 84,
       "template": "{practice} is dead. {people} just [[haven’t been told yet]]."
     },
     {
       "id": "w8",
       "slots": ["people", "practice", "perk"],
+      "heat": 81,
       "template": "Bold new strategy: {people} announce {practice}, offer {perk} to soften the blow."
+    },
+    {
+      "id": "w9",
+      "slots": ["practice"],
+      "heat": 88,
+      "template": "CEO announces {practice} from a yacht, calls it [[a return to our values]]."
+    },
+    {
+      "id": "w10",
+      "slots": ["perk"],
+      "heat": 87,
+      "template": "Company celebrates record profits with {perk} and [[a hiring freeze]]."
+    },
+    {
+      "id": "w11",
+      "slots": ["practice", "practice"],
+      "heat": 86,
+      "template": "Internal survey finds nobody likes {practice}. {practice} [[expanded immediately]]."
+    },
+    {
+      "id": "w12",
+      "slots": ["people"],
+      "heat": 79,
+      "template": "{people} schedule a meeting to discuss reducing meetings. [[It runs long.]]"
+    },
+    {
+      "id": "w13",
+      "slots": ["people", "practice"],
+      "heat": 82,
+      "template": "{people} praise {practice} as ‘non-negotiable.’ Their calendar shows [[zero instances of it]]."
+    },
+    {
+      "id": "w14",
+      "slots": ["perk"],
+      "heat": 80,
+      "template": "HR unveils {perk} to boost morale. Morale [[files a grievance]]."
+    },
+    {
+      "id": "w15",
+      "slots": ["people", "practice", "people"],
+      "heat": 84,
+      "template": "{people} return from an offsite ‘energized’ and armed with {practice}. {people} [[begin updating résumés]]."
     }
-  ]
+  ],
+  "body": {
+    "sub": [
+      "{1} versus {2}: the all-hands nobody could leave.",
+      "Leadership calls it a triumph. Everyone else calls it Tuesday.",
+      "A follow-up survey about the survey is circulating.",
+      "{1} and {2} are both ‘top priorities,’ according to a calendar containing neither.",
+      "Negotiations continue in the parking lot."
+    ],
+    "pools": [
+      [
+        "{headline} The announcement arrived via a 47-slide deck titled ‘Exciting Changes.’",
+        "{headline} An FAQ is forthcoming, pending legal review of the word ‘the.’",
+        "{headline} Managers have been instructed to ‘stay positive’ in writing.",
+        "{headline} The company maintains this is what employees have been asking for."
+      ],
+      [
+        "“This aligns with our values,” said leadership, declining to list the values.",
+        "“We hear you,” said an executive, from a soundproofed room.",
+        "“I actually love {1},” said one employee, blinking twice at the camera.",
+        "“The data is clear,” said HR, citing a survey with a 4% response rate, conducted during lunch."
+      ],
+      [
+        "A town hall has been scheduled to address concerns. Questions must be submitted in advance, in writing, by 2019.",
+        "Middle managers report feeling ‘cautiously optimistic,’ the mandatory setting.",
+        "Productivity is reportedly up, according to a dashboard nobody can log into.",
+        "An anonymous survey has been launched. It asks for your name, team, and desk number."
+      ],
+      [
+        "A pizza party has been scheduled in response.",
+        "The policy takes effect Monday, regardless of feelings.",
+        "Further updates will arrive at 4:59 p.m. on a Friday.",
+        "Morale remains a key focus area."
+      ]
+    ]
+  }
 }

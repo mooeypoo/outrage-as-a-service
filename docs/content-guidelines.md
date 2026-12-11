@@ -22,6 +22,7 @@ What makes a story land, and the lines we don't cross.
 
 - Item display names must fit every template that can receive them. Keep plural/mass nouns within a type consistent ("Tabs", "Merge Commits") and write templates around them ("using {preference}" rather than "{preference} is").
 - Never write `the {n}` or `the {slot}` — items may carry their own article ("The Monolith").
+- Subheadline and body tokens (`{1}`, `{2}`) can receive **any** slot value, including people-groups. Phrase side-agnostically: "Team {1} is typing…", not "{1} loyalists are typing…" ("CMOs loyalists").
 - Keep types *semantically coherent*: stack = things you use, fad = things you believe in, preference = style wars you defend, ritual = ceremonies you sit through. If an item fits two types, pick the funnier verb.
 
 ## Feuds

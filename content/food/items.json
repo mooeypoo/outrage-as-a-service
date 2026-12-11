@@ -56,14 +56,75 @@
     }
   },
   "feuds": [
-    { "pair": ["people:chefs", "food:pineapple"], "heat": 95 },
-    { "pair": ["people:vegans", "people:carnivores"], "heat": 95 },
-    { "pair": ["people:chefs", "food:welldone"], "heat": 92 },
-    { "pair": ["food:welldone", "method:microwave"], "heat": 88 },
-    { "pair": ["food:oatmilk", "food:almondmilk"], "heat": 80 },
-    { "pair": ["people:grandmas", "method:microwave"], "heat": 80 },
-    { "pair": ["people:baristas", "food:oatmilk"], "heat": 75 },
-    { "pair": ["people:chefs", "method:airfryer"], "heat": 75 },
-    { "pair": ["food:ketchup", "food:mayo"], "heat": 70 }
+    {
+      "pair": [
+        "people:chefs",
+        "food:pineapple"
+      ],
+      "heat": 95
+    },
+    {
+      "pair": [
+        "people:vegans",
+        "people:carnivores"
+      ],
+      "heat": 95
+    },
+    {
+      "pair": [
+        "people:chefs",
+        "food:welldone"
+      ],
+      "heat": 92
+    },
+    {
+      "pair": [
+        "food:welldone",
+        "method:microwave"
+      ],
+      "heat": 88
+    },
+    {
+      "pair": [
+        "food:oatmilk",
+        "food:almondmilk"
+      ],
+      "heat": 80
+    },
+    {
+      "pair": [
+        "people:grandmas",
+        "method:microwave"
+      ],
+      "heat": 80
+    },
+    {
+      "pair": [
+        "people:toddlers",
+        "food:raisins"
+      ],
+      "heat": 78
+    },
+    {
+      "pair": [
+        "people:baristas",
+        "food:oatmilk"
+      ],
+      "heat": 75
+    },
+    {
+      "pair": [
+        "people:chefs",
+        "method:airfryer"
+      ],
+      "heat": 75
+    },
+    {
+      "pair": [
+        "food:ketchup",
+        "food:mayo"
+      ],
+      "heat": 70
+    }
   ]
 }

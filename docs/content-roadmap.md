@@ -4,14 +4,18 @@ Follow-ups agreed during the sentence-building brainstorm (2026-12-11). Options 
 (template overhaul, feuds-as-backbone, body pools) are implemented for **tech** —
 see [ADR 0001](./adr/0001-rage-bait-content-system.md). The items below are planned, not started.
 
-## 1. Port the new system to the other five categories
+## 1. Port the new system to the other five categories — ✅ done (2026-12-11)
 
-For each of `marketing`, `design`, `workplace`, `food`, `comms`:
+All six categories now have joke-carrying templates, per-statement `heat`, and `body.sub`/`body.pools`:
 
-- Rewrite/extend statements so every frame carries its own joke (workplace and food are already close; marketing/design/comms need the most work).
-- Split any muddled item types into semantically coherent ones (see [content guidelines](./content-guidelines.md)).
-- Expand feuds from each field's recognizable holy wars (e.g. design: serif/sans, Figma/everything; food: pineapple-on-pizza-class fights; comms: reply-all, "per my last email").
-- Add per-category `body.sub` and `body.pools`. Until then they fall back to the legacy generic body in `src/lib/body.js`.
+- **design**: full template rewrite (8 flat → 17 joke-carrying frames), design-discourse body voice.
+- **workplace**: generational items (Gen Z/Millennials/Boomers) and feuds replaced with chosen archetypes (New Hires, Productivity Gurus, Micromanagers, Thought Leaders) per the [guidelines](./content-guidelines.md) — generations are demographics, not opinions. Statements 8 → 15, corporate-memo body voice.
+- **food**: statements 8 → 13, recipe-comment-section body voice.
+- **marketing**: templates were already strong; added `heat` and LinkedIn-guru body voice.
+- **comms**: templates were already strong; added `heat` and PR-department body voice.
+
+Authoring gotcha discovered while porting: subheadline/body tokens receive *any* slot value,
+including people-groups — phrase around it ("Team {1}…" rather than "{1} loyalists…").
 
 ## 2. Option D — Recurring fake personas
 

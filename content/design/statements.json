@@ -2,43 +2,140 @@
   "statements": [
     {
       "id": "d1",
-      "slots": ["people", "style", "style"],
-      "template": "{people} agree: {style} is over. {style} is back."
+      "slots": ["style", "style", "people"],
+      "heat": 84,
+      "template": "BREAKING: {style} is over. {style} is back. {people} have [[already updated their portfolios]]."
     },
     {
       "id": "d2",
       "slots": ["people", "tool", "tool"],
-      "template": "Real {people} don’t use {tool}. They use {tool}."
+      "heat": 86,
+      "template": "Real {people} don’t use {tool}. They use {tool}, [[angrily]]."
     },
     {
       "id": "d3",
       "slots": ["people", "style"],
+      "heat": 82,
       "template": "{people} are furious about {style}, and honestly? [[They should be]]."
     },
     {
       "id": "d4",
-      "slots": ["people", "tool", "style"],
-      "template": "Why {people} who still use {tool} will never understand {style}."
+      "slots": ["people", "style", "style"],
+      "heat": 85,
+      "template": "{people} present 40 slides proving {style} increases trust. Client picks {style}, [[from a competitor’s website]]."
     },
     {
       "id": "d5",
       "slots": ["style", "people"],
-      "template": "{style} was [[a mistake]]. {people} finally say what we were all thinking."
+      "heat": 83,
+      "template": "{style} was [[a mistake]], {people} finally admit. The industry nods, then keeps shipping it."
     },
     {
       "id": "d6",
       "slots": ["people", "style", "style"],
-      "template": "Leaked memo: {people} ordered to replace {style} with {style} by Friday."
+      "heat": 80,
+      "template": "Leaked memo: {people} ordered to replace {style} with {style} [[by Friday]]."
     },
     {
       "id": "d7",
-      "slots": ["style", "tool"],
-      "template": "Can you even call yourself a designer if you’ve never made {style} in {tool}?"
+      "slots": ["style", "style"],
+      "heat": 87,
+      "template": "Study: {style} improves conversion by 300%. Study conducted by [[people who sell {style}]]."
     },
     {
       "id": "d8",
       "slots": ["people", "style", "people"],
+      "heat": 81,
       "template": "{people} asked for “more {style}.” {people} are [[still recovering]]."
+    },
+    {
+      "id": "d9",
+      "slots": ["people", "tool"],
+      "heat": 79,
+      "template": "{people} rebuild the entire design system in {tool}. The old one was [[two weeks old]]."
+    },
+    {
+      "id": "d10",
+      "slots": ["style", "people"],
+      "heat": 84,
+      "template": "Petition to ban {style} reaches 10,000 signatures, [[all from {people}]]."
+    },
+    {
+      "id": "d11",
+      "slots": ["style", "people"],
+      "heat": 78,
+      "template": "‘{style} is timeless,’ say {people}, redesigning everything [[for the fourth time]] this year."
+    },
+    {
+      "id": "d12",
+      "slots": ["people", "style"],
+      "heat": 80,
+      "template": "Client feedback arrives: ‘love it, but can we try {style}?’ {people} [[begin screaming internally]]."
+    },
+    {
+      "id": "d13",
+      "slots": ["people", "people", "style"],
+      "heat": 85,
+      "template": "{people} and {people} asked to ‘align’ on {style}. Alignment [[not achieved]]."
+    },
+    {
+      "id": "d14",
+      "slots": ["style", "people"],
+      "heat": 88,
+      "template": "Can you call yourself a designer if you’ve never defended {style} [[in a public meeting]]? {people} say no."
+    },
+    {
+      "id": "d15",
+      "slots": ["tool", "tool"],
+      "heat": 82,
+      "template": "{tool} announces a new feature. {tool} users [[pretend not to care]]."
+    },
+    {
+      "id": "d16",
+      "slots": ["style", "style"],
+      "heat": 89,
+      "template": "A/B test between {style} and {style} ends in [[a tie and four resignations]]."
+    },
+    {
+      "id": "d17",
+      "slots": ["people", "style"],
+      "heat": 77,
+      "template": "{people} spend three weeks perfecting {style}. Client reviews it [[on a cracked phone screen]]."
     }
-  ]
+  ],
+  "body": {
+    "sub": [
+      "{1} versus {2}: forty slides, zero decisions.",
+      "Sources say the kickoff call ended with Team {1} muting themselves in protest.",
+      "{1}: somehow over and back at the same time.",
+      "Stakeholders have requested ‘just one more option.’",
+      "The mood board has entered its third revision war."
+    ],
+    "pools": [
+      [
+        "{headline} The file is now named final_FINAL_v9_USE-THIS-ONE.",
+        "{headline} The thread has 147 replies and one thumbs-up from someone who left the company.",
+        "{headline} Three stakeholders have already requested ‘a quick look.’",
+        "{headline} At press time, someone had just said ‘let’s take this offline.’"
+      ],
+      [
+        "“It’s not about taste, it’s about principles,” said one designer, whose portfolio contains both {1} and the exact opposite of {1}.",
+        "“The data supports it,” said a UX researcher, citing a usability test with one participant, who was their roommate.",
+        "“Honestly, {2} was never the problem,” said a creative director, pointing at a mood board containing only {2}.",
+        "“We just want what’s best for the user,” said both sides, meaning entirely different things."
+      ],
+      [
+        "A poll in the design channel ended 50–50, with one vote for ‘why not both’ that everyone has agreed to ignore.",
+        "The design system team has issued a statement asking to be left out of this, for the third time this quarter.",
+        "Comments on the file have reached triple digits. Nobody has opened the attached brief.",
+        "An emergency critique session has been scheduled. It will resolve nothing, sources confirm, but the snacks will be good."
+      ],
+      [
+        "The client has asked if it can also ‘feel more premium.’ The investigation continues.",
+        "A decision is expected by Friday. Which Friday remains unclear.",
+        "In the meantime, the logo has been made bigger.",
+        "This story will be redesigned next quarter."
+      ]
+    ]
+  }
 }

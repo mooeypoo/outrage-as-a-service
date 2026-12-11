@@ -5,15 +5,16 @@
       "mids": "Middle Managers",
       "hr": "HR Departments",
       "interns": "Interns",
-      "genz": "Gen Z Employees",
-      "millennials": "Millennials",
-      "boomers": "Boomers",
       "consultants": "Consultants",
       "execs": "Executives",
       "remote": "Remote Workers",
       "recruiters": "Recruiters",
       "coaches": "Leadership Coaches",
-      "ics": "Individual Contributors"
+      "ics": "Individual Contributors",
+      "newhires": "New Hires",
+      "gurus": "Productivity Gurus",
+      "micro": "Micromanagers",
+      "thought": "Thought Leaders"
     },
     "practice": {
       "rto": "Return to Office",
@@ -54,13 +55,82 @@
     }
   },
   "feuds": [
-    { "pair": ["practice:rto", "practice:wfh"], "heat": 98 },
-    { "pair": ["people:ceos", "people:remote"], "heat": 95 },
-    { "pair": ["people:genz", "people:boomers"], "heat": 92 },
-    { "pair": ["practice:fourday", "practice:hustle"], "heat": 90 },
-    { "pair": ["practice:quiet", "practice:hustle"], "heat": 90 },
-    { "pair": ["people:millennials", "people:genz"], "heat": 75 },
-    { "pair": ["practice:rto", "practice:hybrid"], "heat": 75 },
-    { "pair": ["practice:slack", "practice:email"], "heat": 70 }
+    {
+      "pair": [
+        "practice:rto",
+        "practice:wfh"
+      ],
+      "heat": 98
+    },
+    {
+      "pair": [
+        "people:ceos",
+        "people:remote"
+      ],
+      "heat": 95
+    },
+    {
+      "pair": [
+        "practice:fourday",
+        "practice:hustle"
+      ],
+      "heat": 90
+    },
+    {
+      "pair": [
+        "practice:quiet",
+        "practice:hustle"
+      ],
+      "heat": 90
+    },
+    {
+      "pair": [
+        "practice:meetings",
+        "practice:email"
+      ],
+      "heat": 85
+    },
+    {
+      "pair": [
+        "practice:cameras",
+        "people:remote"
+      ],
+      "heat": 85
+    },
+    {
+      "pair": [
+        "people:micro",
+        "practice:wfh"
+      ],
+      "heat": 83
+    },
+    {
+      "pair": [
+        "perk:pizza",
+        "practice:rto"
+      ],
+      "heat": 80
+    },
+    {
+      "pair": [
+        "people:gurus",
+        "practice:quiet"
+      ],
+      "heat": 78
+    },
+    {
+      "pair": [
+        "practice:rto",
+        "practice:hybrid"
+      ],
+      "heat": 75
+    },
+    {
+      "pair": [
+        "practice:slack",
+        "practice:email"
+      ],
+      "heat": 70
+    }
   ]
 }

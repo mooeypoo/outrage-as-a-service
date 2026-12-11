@@ -3,42 +3,115 @@
     {
       "id": "f1",
       "slots": ["people", "food"],
+      "heat": 80,
       "template": "{people} are done pretending {food} is acceptable."
     },
     {
       "id": "f2",
       "slots": ["food", "food"],
+      "heat": 76,
       "template": "{food} is overrated. {food} is the real comfort food."
     },
     {
       "id": "f3",
       "slots": ["food", "people"],
+      "heat": 85,
       "template": "Is {food} technically a sandwich? {people} are [[at war]]."
     },
     {
       "id": "f4",
       "slots": ["people", "food", "method"],
+      "heat": 78,
       "template": "{people} reveal the only correct way to make {food}: with {method}."
     },
     {
       "id": "f5",
       "slots": ["food", "method", "people"],
+      "heat": 83,
       "template": "If you make {food} with {method}, {people} [[would like a word]]."
     },
     {
       "id": "f6",
       "slots": ["food", "food", "people"],
+      "heat": 82,
       "template": "Scientists confirm {food} and {food} are the same thing. {people} [[refuse to accept it]]."
     },
     {
       "id": "f7",
       "slots": ["people", "food", "food"],
+      "heat": 79,
       "template": "{people} who like {food} also like {food}, study finds. [[Coincidence?]]"
     },
     {
       "id": "f8",
       "slots": ["people", "food", "people"],
+      "heat": 84,
       "template": "{people} caught putting {food} on everything. {people} are [[calling the authorities]]."
+    },
+    {
+      "id": "f9",
+      "slots": ["food", "people"],
+      "heat": 86,
+      "template": "Michelin announces {food} is now fine dining. {people} [[demand a recount]]."
+    },
+    {
+      "id": "f10",
+      "slots": ["people", "food"],
+      "heat": 77,
+      "template": "{people} caught enjoying {food} ‘ironically.’ Witnesses report [[zero irony]]."
+    },
+    {
+      "id": "f11",
+      "slots": ["food"],
+      "heat": 81,
+      "template": "New study declares {food} good for you again. Check back [[next Tuesday]]."
+    },
+    {
+      "id": "f12",
+      "slots": ["people", "food", "people"],
+      "heat": 83,
+      "template": "{people} ban {food} from the family cookout. {people} arrive with it [[anyway]]."
+    },
+    {
+      "id": "f13",
+      "slots": ["food", "method"],
+      "heat": 85,
+      "template": "Local restaurant serves {food} made with {method}. The review war [[enters week three]]."
     }
-  ]
+  ],
+  "body": {
+    "sub": [
+      "{1} versus {2}: the group chat has gone quiet.",
+      "The {1} question has cancelled Thanksgiving again.",
+      "The recipe comments section has reached 2,000 replies.",
+      "Team {1} has left the barbecue.",
+      "Somebody brought {1} to the potluck. On purpose."
+    ],
+    "pools": [
+      [
+        "{headline} The incident began, as always, in a recipe comment section.",
+        "{headline} Witnesses describe the dinner table as ‘tense’ and ‘low on bread.’",
+        "{headline} A family group chat has already split into two smaller, angrier group chats.",
+        "{headline} Nutrition experts were consulted, then ignored."
+      ],
+      [
+        "“My grandmother would weep,” said one chef, whose grandmother reportedly loves {1}.",
+        "“It’s about respecting the ingredients,” said a man microwaving fish in an open-plan office.",
+        "“I don’t make the rules,” said a food influencer who exclusively makes up rules.",
+        "“{2} is a lifestyle, not a trend,” said someone who discovered {2} on Tuesday."
+      ],
+      [
+        "A blind taste test was proposed, then cancelled when both sides refused to be blindfolded near each other.",
+        "The dispute has been escalated to the group chat’s most feared member: someone’s aunt.",
+        "Nutrition science has changed its position four times since this article began.",
+        "A petition to settle this ‘once and for all’ has been signed by 12,000 people, none of whom will change their minds."
+      ],
+      [
+        "The leftovers, as always, went uneaten.",
+        "Dessert has been postponed indefinitely.",
+        "Everyone agreed to disagree, then kept arguing.",
+        "The air fryer, somehow, wins again."
+      ]
+    ]
+  }
 }
