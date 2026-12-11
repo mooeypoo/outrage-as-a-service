@@ -52,7 +52,10 @@ const slots = computed(() => statement.value?.slots || []);
 const availableFeuds = computed(() => feudsForStatement(props.feuds, slots.value, props.types));
 
 function blankTemplate(template) {
-  return template.replace(/\[\[|\]\]/g, '').replace(/\{[^}]+\}/g, '___');
+  return template
+    .replace(/\{year\}/g, String(new Date().getFullYear()))
+    .replace(/\[\[|\]\]/g, '')
+    .replace(/\{[^}]+\}/g, '___');
 }
 
 function slotName(slot) {

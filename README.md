@@ -119,7 +119,7 @@ Default structure:
 - For each slot:
   - If `i[n]` is a valid key under `items.types[slotType]`, it is used.
   - Otherwise, a key is randomized from the available keys for that slot type.
-- Templates use `{slotType}` placeholders, for example `{tech}`. Placeholders are replaced in order, so repeated slot types will map to the correct items for that statement.
+- Templates use `{slotType}` placeholders, for example `{tech}`. Placeholders are replaced in order, so repeated slot types will map to the correct items for that statement. Templates may also use `{year}`, which always renders as the current year ("still using {stack} in {year}" never goes stale).
 - Wrap the punchline in `[[ ]]` to choose what the tabloid highlights, for example `{people} demand {practice}. [[{people} demand the exact opposite.]]`. One emphasis per template; it can contain placeholders. The markers never appear in the text, and the broadsheet edition doesn't highlight anything. Templates without markers highlight the last filled-in word, for example "Actual Backend Engineers use Tabs over **Spaces**."
 - Randomly filled slots avoid repeating the same item twice in one headline, and most of the time (`FEUD_CHANCE` in `src/lib/outrage.js`) are built around a known feud (see below).
 - Readers can also choose the template and every word themselves from the **Pick the fight yourself** panel above the headline. Their choices go into the URL like any other story.
@@ -153,7 +153,7 @@ How the score is worked out (`src/lib/outrage.js`):
 
 When a story contains a feud, the meter names it ("Known feud: Tabs vs Spaces") and the subheading pits the two sides against each other. Feuds also show up in the picker's **Known feuds** list for every template that has slots for both sides.
 
-To tune how often random stories use a feud, change `FEUD_CHANCE` in `src/lib/outrage.js`.
+To tune how often random stories use a feud, change `FEUD_CHANCE` in `src/lib/outrage.js`. When a feud is used, the choice is weighted by `heat`, so the hottest known fights headline most often.
 
 ### Article bodies and subheadlines (`body` pools)
 

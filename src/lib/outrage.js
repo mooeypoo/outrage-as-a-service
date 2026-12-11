@@ -75,9 +75,14 @@ export function pickItemKeys(slots, types, { feuds = [], fixed = [], feudChance 
 
   if (feuds.length && rng() < feudChance) {
     const options = feuds.flatMap((r) =>
-      feudPlacements(r, slots, types).filter((p) => keys[p.i] === null && keys[p.j] === null)
+      feudPlacements(r, slots, types)
+        .filter((p) => keys[p.i] === null && keys[p.j] === null)
+        .map((p) => ({ ...p, heat: r.heat || 1 }))
     );
-    const pick = randomItem(options, rng);
+    // Weight by heat so the hottest known fights headline most often.
+    const total = options.reduce((sum, o) => sum + o.heat, 0);
+    let roll = rng() * total;
+    const pick = options.find((o) => (roll -= o.heat) < 0) || options[options.length - 1];
     if (pick) {
       keys[pick.i] = pick.a;
       keys[pick.j] = pick.b;

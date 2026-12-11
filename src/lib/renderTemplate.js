@@ -38,10 +38,16 @@ function valid(template, slots, itemKeys) {
   return template && Array.isArray(slots) && Array.isArray(itemKeys);
 }
 
+// {year} always renders as the current year, so "still using X in {year}"
+// templates never go stale.
+function withYear(template) {
+  return String(template).replace(/\{year\}/g, String(new Date().getFullYear()));
+}
+
 // Plain headline text, emphasis markers removed.
 export function renderTemplate(template, slots, typesByKey, itemKeys) {
-  if (!valid(template, slots, itemKeys)) return (template || '').replace(/\[\[|\]\]/g, '');
-  return fill(template.replace(/\[\[|\]\]/g, ''), slots, typesByKey, itemKeys).text;
+  if (!valid(template, slots, itemKeys)) return withYear(template || '').replace(/\[\[|\]\]/g, '');
+  return fill(withYear(template).replace(/\[\[|\]\]/g, ''), slots, typesByKey, itemKeys).text;
 }
 
 /**
@@ -54,12 +60,13 @@ export function renderHeadlineParts(template, slots, typesByKey, itemKeys) {
     return { before: renderTemplate(template, slots, typesByKey, itemKeys), emphasis: '', after: '' };
   }
 
-  const marked = template.match(EMPHASIS);
+  const tpl = withYear(template);
+  const marked = tpl.match(EMPHASIS);
   if (marked) {
     // Use sentinels so the marked range survives placeholder filling.
     const START = '\u0001';
     const END = '\u0002';
-    const withSentinels = template.replace(EMPHASIS, `${START}$1${END}`).replace(/\[\[|\]\]/g, '');
+    const withSentinels = tpl.replace(EMPHASIS, `${START}$1${END}`).replace(/\[\[|\]\]/g, '');
     const { text } = fill(withSentinels, slots, typesByKey, itemKeys);
     const s = text.indexOf(START);
     const e = text.indexOf(END);
@@ -70,7 +77,7 @@ export function renderHeadlineParts(template, slots, typesByKey, itemKeys) {
     };
   }
 
-  const { text, spans } = fill(template, slots, typesByKey, itemKeys);
+  const { text, spans } = fill(tpl, slots, typesByKey, itemKeys);
   const target = spans.reduce((best, span) => (!best || span.start > best.start ? span : best), null);
   if (!target || target.start === target.end) return { before: text, emphasis: '', after: '' };
   return {

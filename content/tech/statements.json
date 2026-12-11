@@ -7,7 +7,7 @@
         "stack"
       ],
       "heat": 85,
-      "template": "{people} who still use {stack} in 2026 are [[walking red flags]], experts warn."
+      "template": "{people} who still use {stack} in {year} are [[walking red flags]], experts warn."
     },
     {
       "id": "t2",
