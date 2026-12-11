@@ -41,13 +41,15 @@ The port gave every category the new machinery, but depth varies — tech got th
 (21 templates, 18 feuds, 5 coherent types, 7 quote templates), the others got lighter passes.
 A dedicated editorial pass per category, one at a time:
 
-- **design**: the `style` type mixes aesthetics (Brutalism), typography (Serif Fonts) and UI
-  patterns (Hamburger Menus) — consider splitting it like tech's old `tech` type. Add feuds from
-  real holy wars (Figma vs. Adobe, auto-layout believers, "make the logo bigger").
+- **design**: ✅ done 2026-12-11 — `style` split into `aesthetic` / `typography` / `pattern`, new items
+  (Papyrus, Cookie Banners, Infinite Scroll…), feuds 10 → 14 (Comic Sans vs. Papyrus, Infinite Scroll
+  vs. Pagination, Clients vs. Canva), statements re-slotted and number-agreement audited, +2 new
+  templates (d18, d19).
 - **workplace**: add current-era practices (AI meeting note-takers, async-first, meeting-free
   Fridays, "we're a startup at heart"); more perk feuds.
-- **food**: more methods and dishes; breakfast wars. Guardrail note: stay on the dish, not the
-  region — regional/national food-identity fights drift toward identity, which we don't touch.
+- **food**: more methods and dishes; breakfast wars. Audit number agreement ("Hot Dogs is overrated")
+  like the design pass did. Guardrail note: stay on the dish, not the region — regional/national
+  food-identity fights drift toward identity, which we don't touch.
 - **marketing / comms**: item pools are already deep; add statements and grow feud lists.
 - **all categories**: grow body pools over time (4 templates per pool today) so frequent visitors
   don't see repeated paragraphs; add more personas and quote templates as voices develop.

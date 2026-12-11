@@ -2,162 +2,117 @@
   "statements": [
     {
       "id": "d1",
-      "slots": [
-        "style",
-        "style",
-        "people"
-      ],
+      "slots": ["aesthetic", "aesthetic", "people"],
       "heat": 84,
-      "template": "BREAKING: {style} is over. {style} is back. {people} have [[already updated their portfolios]]."
+      "template": "BREAKING: the era of {aesthetic} is over. The era of {aesthetic} begins. {people} have [[already updated their portfolios]]."
     },
     {
       "id": "d2",
-      "slots": [
-        "people",
-        "tool",
-        "tool"
-      ],
+      "slots": ["people", "tool", "tool"],
       "heat": 86,
       "template": "Real {people} don’t use {tool}. They use {tool}, [[angrily]]."
     },
     {
       "id": "d3",
-      "slots": [
-        "people",
-        "style"
-      ],
+      "slots": ["people", "pattern"],
       "heat": 82,
-      "template": "{people} are furious about {style}, and honestly? [[They should be]]."
+      "template": "{people} are furious about {pattern}, and honestly? [[They should be]]."
     },
     {
       "id": "d4",
-      "slots": [
-        "people",
-        "style",
-        "style"
-      ],
+      "slots": ["people", "aesthetic", "aesthetic"],
       "heat": 85,
-      "template": "{people} present 40 slides proving {style} increases trust. Client picks {style}, [[from a competitor’s website]]."
+      "template": "{people} present 40 slides proving {aesthetic} will increase trust. Client picks {aesthetic}, [[from a competitor’s website]]."
     },
     {
       "id": "d5",
-      "slots": [
-        "style",
-        "people"
-      ],
+      "slots": ["aesthetic", "people"],
       "heat": 83,
-      "template": "{style} was [[a mistake]], {people} finally admit. The industry nods, then keeps shipping it."
+      "template": "{aesthetic}: [[a mistake]], {people} finally admit. The industry nods, then keeps shipping it."
     },
     {
       "id": "d6",
-      "slots": [
-        "people",
-        "style",
-        "style"
-      ],
+      "slots": ["people", "aesthetic", "aesthetic"],
       "heat": 80,
-      "template": "Leaked memo: {people} ordered to replace {style} with {style} [[by Friday]]."
+      "template": "Leaked memo: {people} ordered to replace {aesthetic} with {aesthetic} [[by Friday]]."
     },
     {
       "id": "d7",
-      "slots": [
-        "style",
-        "style"
-      ],
+      "slots": ["pattern", "pattern"],
       "heat": 87,
-      "template": "Study: {style} improves conversion by 300%. Study conducted by [[people who sell {style}]]."
+      "template": "Study links {pattern} to a 300% conversion lift. Study conducted by [[people who sell {pattern}]]."
     },
     {
       "id": "d8",
-      "slots": [
-        "people",
-        "style",
-        "people"
-      ],
+      "slots": ["people", "aesthetic", "people"],
       "heat": 81,
-      "template": "{people} asked for “more {style}.” {people} are [[still recovering]]."
+      "template": "{people} asked for “more {aesthetic}.” {people} are [[still recovering]]."
     },
     {
       "id": "d9",
-      "slots": [
-        "people",
-        "tool"
-      ],
+      "slots": ["people", "tool"],
       "heat": 79,
       "template": "{people} rebuild the entire design system in {tool}. The old one was [[two weeks old]]."
     },
     {
       "id": "d10",
-      "slots": [
-        "style",
-        "people"
-      ],
+      "slots": ["pattern", "people"],
       "heat": 84,
-      "template": "Petition to ban {style} reaches 10,000 signatures, [[all from {people}]]."
+      "template": "Petition to ban {pattern} reaches 10,000 signatures, [[all from {people}]]."
     },
     {
       "id": "d11",
-      "slots": [
-        "style",
-        "people"
-      ],
+      "slots": ["typography", "people"],
       "heat": 78,
-      "template": "‘{style} is timeless,’ say {people}, redesigning everything [[for the fourth time]] this year."
+      "template": "‘You can’t go wrong with {typography},’ say {people}, redesigning everything [[for the fourth time]] this year."
     },
     {
       "id": "d12",
-      "slots": [
-        "people",
-        "style"
-      ],
+      "slots": ["people", "aesthetic"],
       "heat": 80,
-      "template": "Client feedback arrives: ‘love it, but can we try {style}?’ {people} [[begin screaming internally]]."
+      "template": "Client feedback arrives: ‘love it, but can we try {aesthetic}?’ {people} [[begin screaming internally]]."
     },
     {
       "id": "d13",
-      "slots": [
-        "people",
-        "people",
-        "style"
-      ],
+      "slots": ["people", "people", "typography"],
       "heat": 85,
-      "template": "{people} and {people} asked to ‘align’ on {style}. Alignment [[not achieved]]."
+      "template": "{people} and {people} asked to ‘align’ on {typography}. Alignment [[not achieved]]."
     },
     {
       "id": "d14",
-      "slots": [
-        "style",
-        "people"
-      ],
+      "slots": ["typography", "people"],
       "heat": 88,
-      "template": "Can you call yourself a designer if you’ve never defended {style} [[in a public meeting]]? {people} say no."
+      "template": "Can you call yourself a designer if you’ve never defended {typography} [[in a public meeting]]? {people} say no."
     },
     {
       "id": "d15",
-      "slots": [
-        "tool",
-        "tool"
-      ],
+      "slots": ["tool", "tool"],
       "heat": 82,
       "template": "{tool} announces a new feature. {tool} users [[pretend not to care]]."
     },
     {
       "id": "d16",
-      "slots": [
-        "style",
-        "style"
-      ],
+      "slots": ["typography", "typography"],
       "heat": 89,
-      "template": "A/B test between {style} and {style} ends in [[a tie and four resignations]]."
+      "template": "A/B test between {typography} and {typography} ends in [[a tie and four resignations]]."
     },
     {
       "id": "d17",
-      "slots": [
-        "people",
-        "style"
-      ],
+      "slots": ["people", "aesthetic"],
       "heat": 77,
-      "template": "{people} spend three weeks perfecting {style}. Client reviews it [[on a cracked phone screen]]."
+      "template": "{people} spend three weeks perfecting {aesthetic}. Client reviews it [[on a cracked phone screen]]."
+    },
+    {
+      "id": "d18",
+      "slots": ["pattern", "pattern"],
+      "heat": 83,
+      "template": "{pattern} declared hostile to users. {pattern} declared [[worse, somehow]]."
+    },
+    {
+      "id": "d19",
+      "slots": ["typography", "typography", "people"],
+      "heat": 90,
+      "template": "{typography} and {typography} spotted in the same document. {people} [[request wellness leave]]."
     }
   ],
   "body": {
@@ -198,15 +153,7 @@
     ]
   },
   "decorators": {
-    "prefix": [
-      "CRIT:",
-      "UNPOPULAR OPINION:",
-      "LEAKED FROM THE MOOD BOARD:"
-    ],
-    "suffix": [
-      "The kerning says it all.",
-      "Full case study never coming.",
-      "Feedback is a gift."
-    ]
+    "prefix": ["CRIT:", "UNPOPULAR OPINION:", "LEAKED FROM THE MOOD BOARD:"],
+    "suffix": ["The kerning says it all.", "Full case study never coming.", "Feedback is a gift."]
   }
 }

@@ -29,7 +29,7 @@
       "ppt": "PowerPoint",
       "aigen": "AI Image Generators"
     },
-    "style": {
+    "aesthetic": {
       "flat": "Flat Design",
       "skeuo": "Skeuomorphism",
       "neumorph": "Neumorphism",
@@ -40,112 +40,55 @@
       "y2k": "Y2K Aesthetics",
       "gradients": "Gradients",
       "dark": "Dark Mode",
-      "rounded": "Rounded Corners",
-      "sharp": "Sharp Corners",
+      "whitespace": "Whitespace",
+      "blobs": "Corporate Blob Illustrations",
+      "pastel": "Pastel Palettes"
+    },
+    "typography": {
       "serif": "Serif Fonts",
       "sans": "Sans-Serif Fonts",
       "comic": "Comic Sans",
       "helvetica": "Helvetica",
-      "whitespace": "Whitespace",
+      "papyrus": "Papyrus",
+      "variable": "Variable Fonts",
+      "allcaps": "All-Caps Everything",
+      "thinweights": "Ultra-Thin Font Weights"
+    },
+    "pattern": {
       "hamburger": "Hamburger Menus",
       "carousels": "Carousels",
-      "blobs": "Corporate Blob Illustrations",
-      "pastel": "Pastel Palettes"
+      "rounded": "Rounded Corners",
+      "sharp": "Sharp Corners",
+      "infinite": "Infinite Scroll",
+      "pagination": "Pagination",
+      "modals": "Modals",
+      "cookiebanners": "Cookie Banners",
+      "breadcrumbs": "Breadcrumbs",
+      "megamenus": "Mega Menus"
     }
   },
   "feuds": [
-    {
-      "pair": [
-        "people:illus",
-        "tool:aigen"
-      ],
-      "heat": 98
-    },
-    {
-      "pair": [
-        "style:comic",
-        "style:helvetica"
-      ],
-      "heat": 95
-    },
-    {
-      "pair": [
-        "style:serif",
-        "style:sans"
-      ],
-      "heat": 90
-    },
-    {
-      "pair": [
-        "tool:figma",
-        "tool:sketch"
-      ],
-      "heat": 85
-    },
-    {
-      "pair": [
-        "style:flat",
-        "style:skeuo"
-      ],
-      "heat": 85
-    },
-    {
-      "pair": [
-        "style:minimal",
-        "style:maximal"
-      ],
-      "heat": 85
-    },
-    {
-      "pair": [
-        "people:devs",
-        "people:ux"
-      ],
-      "heat": 80
-    },
-    {
-      "pair": [
-        "tool:canva",
-        "tool:indesign"
-      ],
-      "heat": 80
-    },
-    {
-      "pair": [
-        "people:clients",
-        "style:whitespace"
-      ],
-      "heat": 80
-    },
-    {
-      "pair": [
-        "style:rounded",
-        "style:sharp"
-      ],
-      "heat": 75
-    }
+    { "pair": ["people:illus", "tool:aigen"], "heat": 98 },
+    { "pair": ["typography:comic", "typography:helvetica"], "heat": 95 },
+    { "pair": ["typography:serif", "typography:sans"], "heat": 90 },
+    { "pair": ["tool:figma", "tool:sketch"], "heat": 85 },
+    { "pair": ["aesthetic:flat", "aesthetic:skeuo"], "heat": 85 },
+    { "pair": ["aesthetic:minimal", "aesthetic:maximal"], "heat": 85 },
+    { "pair": ["people:devs", "people:ux"], "heat": 80 },
+    { "pair": ["tool:canva", "tool:indesign"], "heat": 80 },
+    { "pair": ["people:clients", "aesthetic:whitespace"], "heat": 80 },
+    { "pair": ["typography:comic", "typography:papyrus"], "heat": 80 },
+    { "pair": ["people:clients", "tool:canva"], "heat": 78 },
+    { "pair": ["pattern:rounded", "pattern:sharp"], "heat": 75 },
+    { "pair": ["pattern:infinite", "pattern:pagination"], "heat": 72 },
+    { "pair": ["pattern:hamburger", "pattern:megamenus"], "heat": 68 }
   ],
   "personas": [
-    {
-      "name": "Serif Moody",
-      "title": "Recovering Minimalist"
-    },
-    {
-      "name": "Baskerville Jones",
-      "title": "Font Purist"
-    },
-    {
-      "name": "Kern Spacewell",
-      "title": "Whitespace Maximalist"
-    },
-    {
-      "name": "Indigo Hex",
-      "title": "Chief Aesthetic Officer"
-    },
-    {
-      "name": "Rhonda Bezel",
-      "title": "Design Systems Warden"
-    }
+    { "name": "Serif Moody", "title": "Recovering Minimalist" },
+    { "name": "Baskerville Jones", "title": "Font Purist" },
+    { "name": "Kern Spacewell", "title": "Whitespace Maximalist" },
+    { "name": "Indigo Hex", "title": "Chief Aesthetic Officer" },
+    { "name": "Rhonda Bezel", "title": "Design Systems Warden" }
   ],
   "authors": [
     "The Critique Desk",
